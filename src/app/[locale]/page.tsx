@@ -13,7 +13,8 @@ import { getDictionary } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n/config";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/seo";
 import { POPULAR_DESTINATIONS } from "@/lib/routes-data";
-import { getActiveDestinations, getActiveVehicles } from "@/lib/vehicles";
+import { getActiveDestinations, getActiveVehicles, getApprovedReviews } from "@/lib/vehicles";
+import Reviews from "@/components/Reviews";
 
 // Vehicles come from the database (and can be edited in /admin), so this page is rendered per request.
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ const WHY_ICONS = [Route, Smartphone, Sparkles];
 export default async function HomePage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
-  const [vehicles, destinations] = await Promise.all([getActiveVehicles(), getActiveDestinations()]);
+  const [vehicles, destinations, reviews] = await Promise.all([getActiveVehicles(), getActiveDestinations(), getApprovedReviews()]);
   const popular = POPULAR_DESTINATIONS.flatMap((n) => destinations.filter((d) => d.name === n));
   const maxPassengers = vehicles.length ? Math.max(...vehicles.map((v) => v.capacity)) : 13;
 
@@ -174,6 +175,14 @@ export default async function HomePage({ params }: LocaleParams) {
               </Reveal>
             );
           })}
+        </div>
+      </section>
+
+      {/* REVIEWS */}
+      <section className="container-x py-20 sm:py-24">
+        <SectionHeader title={dict.reviews.title} subtitle={dict.reviews.subtitle} />
+        <div className="mt-12">
+          <Reviews reviews={reviews} />
         </div>
       </section>
 

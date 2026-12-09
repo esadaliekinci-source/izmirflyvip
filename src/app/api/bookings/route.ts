@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/db";
 import { json } from "@/lib/api";
 import { siteConfig } from "@/lib/config";
+import { getCurrentCustomer } from "@/lib/customer";
 import { isPast } from "@/lib/datetime";
 import { routeLabels } from "@/lib/pricing";
 import { clientIp, rateLimit } from "@/lib/rate-limit";
@@ -46,8 +47,11 @@ export async function POST(req: Request) {
   const price = row.price;
   const labels = routeLabels(quote.direction, destination.name);
 
+  const customer = await getCurrentCustomer();
+
   const booking = await prisma.booking.create({
     data: {
+      customerId: customer?.id ?? null,
       customerName: b.customerName,
       phone: b.phone,
       email: b.email,

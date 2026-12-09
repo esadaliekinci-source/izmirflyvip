@@ -11,6 +11,7 @@ import { localePath } from "@/lib/i18n/config";
 import { formatPrice, routeLabels } from "@/lib/pricing";
 import type { Draft } from "@/lib/types";
 import AnimatedNumber from "./AnimatedNumber";
+import ApproxPrice from "./ApproxPrice";
 import { useI18n } from "./I18nProvider";
 import Modal from "./Modal";
 import StepProgress from "./StepProgress";
@@ -151,6 +152,15 @@ export default function BookingFlow() {
       });
     }
     setReady(true);
+  }, []);
+
+  // Logged-in customers get their name and email filled in.
+  useEffect(() => {
+    api<{ customer: { name: string; email: string } | null }>("/api/account/me")
+      .then(({ customer }) => {
+        if (customer) setForm((f) => ({ ...f, name: f.name || customer.name, email: f.email || customer.email }));
+      })
+      .catch(() => {});
   }, []);
 
   const closeModal = useCallback(() => setModalOpen(false), []);
@@ -344,6 +354,7 @@ export default function BookingFlow() {
                 <span className="gold-text"><AnimatedNumber value={vehicle.price ?? 0} /></span>{" "}
                 <span className="text-lg text-white/60">TL</span>
               </p>
+              <ApproxPrice tl={vehicle.price ?? 0} />
             </div>
             <Link href={localePath(locale, "/transfer")} className="mt-4 block text-center text-xs text-white/50 transition hover:text-gold">
               {dict.booking.changeRoute}

@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -16,6 +16,7 @@ const LINKS = [
   { href: "/", key: "home" },
   { href: "/transfer", key: "transfer" },
   { href: "/vehicles", key: "vehicles" },
+  { href: "/prices", key: "prices" },
   { href: "/about", key: "about" },
   { href: "/contact", key: "contact" },
 ] as const;
@@ -69,6 +70,14 @@ export default function Header() {
           <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
+          <Link
+            href={localePath(locale, "/account")}
+            aria-label={dict.nav.account}
+            title={dict.nav.account}
+            className="hidden h-11 w-11 items-center justify-center rounded-xl border border-white/15 text-white/80 transition hover:border-gold/50 hover:text-gold lg:flex"
+          >
+            <User className="h-5 w-5" />
+          </Link>
           <Link href={localePath(locale, "/transfer")} className="btn-gold hidden !px-5 !py-2.5 lg:inline-flex">
             {dict.nav.book}
           </Link>
@@ -106,6 +115,9 @@ export default function Header() {
                   {dict.nav[l.key]}
                 </Link>
               ))}
+              <Link href={localePath(locale, "/account")} className="rounded-xl px-4 py-3 text-base font-medium text-white/80 hover:bg-white/5">
+                {dict.nav.account}
+              </Link>
               <div className="mt-4">
                 <LanguageSwitcher variant="inline" />
               </div>

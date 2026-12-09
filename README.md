@@ -26,6 +26,15 @@ npm run hash-password -- "yeni-sifreniz"      # çıktıyı ADMIN_PASSWORD_HASH 
 openssl rand -base64 48                       # çıktıyı AUTH_SECRET olarak yazın
 ```
 
+## Hesap, yorum ve döviz
+
+- **Fiyat listesi:** `/prices` (menüde “Fiyatlar”): tüm bölgeler ve araç fiyatları, her dilde.
+- **Döviz:** /admin → Güzergahlar & Fiyatlar → “Döviz kuru” kutusuna 1 € ve 1 $ kaç TL olduğunu yazın. Almanca, İngilizce ve Rusça sayfalarda fiyatın yanında “≈ €32 · $35” görünür. Geçerli fiyat her zaman TL'dir. Kur yazmazsanız yalnızca TL görünür.
+- **Hesap:** `/account` sayfasında e-posta + şifre ile kayıt ve giriş. Hesap zorunlu değildir; hesapla girenlerin adı/e-postası rezervasyon formuna otomatik gelir ve rezervasyonlarını görürler.
+- **Yorumlar:** anasayfada. Yorum yazmak için giriş gerekir. Yorumlar **sizin onayınıza kadar görünmez**: /admin → Yorumlar → Yayınla / Reddet / Sil.
+- Güncelleme sonrası veritabanına yeni tabloları ekleyin: `npx prisma migrate deploy` (Neon/Supabase adresleri `.env` içindeyken). `npm run dev` bunu kendisi yapar.
+- Not: e-posta doğrulaması yoktur (e-posta servisi/API gerektirir). Sahte hesaplara karşı yorumlar onaya bağlıdır.
+
 ## Hızlı düzenleme (Ctrl + Shift + L)
 
 Sitenin herhangi bir sayfasında **Ctrl + Shift + L** tuşlarına basın: güzergah ve fiyat düzenleme penceresi açılır

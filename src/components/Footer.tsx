@@ -10,6 +10,7 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
     { href: "/", label: dict.nav.home },
     { href: "/transfer", label: dict.nav.transfer },
     { href: "/vehicles", label: dict.nav.vehicles },
+    { href: "/prices", label: dict.nav.prices },
     { href: "/about", label: dict.nav.about },
     { href: "/faq", label: dict.nav.faq },
     { href: "/contact", label: dict.nav.contact },

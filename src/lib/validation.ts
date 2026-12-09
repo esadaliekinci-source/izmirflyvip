@@ -59,3 +59,31 @@ export const loginSchema = z.object({
   email: z.string().trim().min(3).max(200),
   password: z.string().min(1).max(200),
 });
+
+export const registerSchema = z.object({
+  name: z.string().trim().min(2).max(60),
+  email: z.string().trim().toLowerCase().email().max(120),
+  password: z.string().min(8).max(100),
+  /** Honeypot. */
+  website: z.string().max(0).optional(),
+});
+
+export const customerLoginSchema = z.object({
+  email: z.string().trim().toLowerCase().email().max(120),
+  password: z.string().min(1).max(100),
+});
+
+export const reviewSchema = z.object({
+  rating: z.number().int().min(1).max(5),
+  text: z.string().trim().min(10).max(600),
+  locale: z.enum(["tr", "en", "de", "ru"]).optional().default("tr"),
+  website: z.string().max(0).optional(),
+});
+
+export const reviewStatusSchema = z.object({ status: z.enum(["PENDING", "APPROVED", "REJECTED"]) });
+
+/** TL per 1 unit of the currency; null removes the rate (converted amounts are then hidden). */
+export const ratesSchema = z.object({
+  EUR: z.number().positive().max(100_000).nullable(),
+  USD: z.number().positive().max(100_000).nullable(),
+});

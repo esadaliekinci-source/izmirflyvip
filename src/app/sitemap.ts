@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/config";
 import { LOCALES, localePath } from "@/lib/i18n/config";
 
-const PATHS = ["/", "/transfer", "/vehicles", "/about", "/faq", "/contact", "/legal/kvkk", "/legal/privacy", "/legal/cookies", "/legal/terms"];
+const PATHS = ["/", "/transfer", "/vehicles", "/prices", "/about", "/faq", "/contact", "/legal/kvkk", "/legal/privacy", "/legal/cookies", "/legal/terms"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();

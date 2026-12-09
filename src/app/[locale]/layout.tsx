@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import SiteBackground from "@/components/SiteBackground";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { getRates } from "@/lib/settings";
 import { I18nProvider } from "@/components/I18nProvider";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import QuickEditHotkey from "@/components/QuickEditHotkey";
@@ -25,6 +26,9 @@ export const dynamicParams = false;
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+
+// Static pages refresh every 5 minutes (and instantly when the owner saves rates) so converted prices stay current.
+export const revalidate = 300;
 
 export const viewport: Viewport = {
   themeColor: "#060A14",
@@ -51,6 +55,7 @@ export default async function LocaleLayout({
 }) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
+  const rates = await getRates();
 
   return (
     <html lang={locale} className={`${sans.variable} ${display.variable}`}>
@@ -63,7 +68,7 @@ export default async function LocaleLayout({
         </a>
         <SiteBackground />
         <div className="relative z-10">
-          <I18nProvider locale={locale} dict={dict}>
+          <I18nProvider locale={locale} dict={dict} rates={rates}>
             <Header />
             <main id="main">{children}</main>
             <Footer locale={locale} dict={dict} />

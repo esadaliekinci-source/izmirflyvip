@@ -14,6 +14,7 @@ import { routeLabels } from "@/lib/pricing";
 import type { DestinationOption, Direction, Quote } from "@/lib/types";
 import { whatsappUrl } from "@/lib/whatsapp";
 import AnimatedNumber from "./AnimatedNumber";
+import ApproxPrice from "./ApproxPrice";
 import { useI18n } from "./I18nProvider";
 import RouteFields from "./RouteFields";
 import RouteIllustration from "./RouteIllustration";
@@ -298,6 +299,7 @@ export default function TransferWizard({
                           </span>{" "}
                           <span className="text-xl text-white/60">TL</span>
                         </dd>
+                        <ApproxPrice tl={selected.price} />
                         <p className="mt-2 text-xs text-white/50">{dict.wizard.priceNote}</p>
                       </div>
                     </dl>

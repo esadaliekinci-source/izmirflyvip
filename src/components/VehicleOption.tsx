@@ -5,6 +5,7 @@ import { Check, Luggage, MessageCircle, Users } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { QuoteVehicle } from "@/lib/types";
 import AnimatedNumber from "./AnimatedNumber";
+import ApproxPrice from "./ApproxPrice";
 import { useI18n } from "./I18nProvider";
 
 /** Selectable vehicle card with the live price (wizard step 3). */
@@ -65,6 +66,7 @@ export default function VehicleOption({
                 </span>{" "}
                 <span className="text-lg text-white/60">TL</span>
               </p>
+              <ApproxPrice tl={vehicle.price ?? 0} />
               <button type="button" disabled={!available} onClick={onSelect} className="btn-gold mt-3 w-full sm:w-auto">
                 {selected && <Check className="h-4 w-4" />}
                 {selected ? dict.wizard.selected : dict.wizard.selectVehicle}

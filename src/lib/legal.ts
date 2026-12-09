@@ -5,7 +5,7 @@ export type LegalSlug = "kvkk" | "privacy" | "cookies" | "terms";
 export const LEGAL_SLUGS: LegalSlug[] = ["kvkk", "privacy", "cookies", "terms"];
 export type LegalDoc = { title: string; description: string; sections: { heading: string; body: string[] }[] };
 
-const UPDATED = "2026-12-07";
+const UPDATED = "2026-12-09";
 export const LEGAL_UPDATED = UPDATED;
 
 function contact(tr: boolean) {
@@ -37,6 +37,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
             "Rezervasyon bilgileri: alış ve bırakış adresi, tarih ve saat, yolcu ve bavul sayısı, uçuş numarası, seçilen araç, ücret, tarafınızca yazılan not.",
             "İşlem güvenliği: IP adresi, tarayıcı ve cihaz bilgisi, işlem kayıtları (log).",
             "WhatsApp üzerinden bize ilettiğiniz mesajlar ve içerikleri.",
+            "Hesap oluşturursanız: ad soyad, e-posta adresi ve şifre (şifre yalnızca geri döndürülemez şekilde şifrelenmiş olarak saklanır). Yorum yazarsanız: yorum metni, puan ve adınızın kısaltılmış hali (ör. “Ayşe Y.”).",
           ],
         },
         {
@@ -44,6 +45,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
           body: [
             "Transfer rezervasyonunuzun alınması, onaylanması, yürütülmesi ve gerektiğinde sizinle iletişime geçilmesi.",
             "Ücretlendirme, faturalandırma ve muhasebe süreçlerinin yürütülmesi.",
+            "Müşteri hesabınızın oluşturulması ve yönetilmesi, rezervasyonlarınızın hesabınızda gösterilmesi; yorumların onay sonrası sitede yayınlanması.",
             "Hukuki yükümlülüklerin yerine getirilmesi, uyuşmazlık halinde hakların tesisi, kullanılması ve korunması.",
             "Web sitesinin ve bilgi sistemlerinin güvenliğinin sağlanması, kötüye kullanımın önlenmesi.",
           ],
@@ -69,7 +71,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
         {
           heading: "7. Saklama süresi",
           body: [
-            "Verileriniz işleme amacı için gerekli süre ve ilgili mevzuatta öngörülen saklama süreleri boyunca (ör. ticari defter ve fatura belgeleri için 10 yıl) saklanır; sürenin sonunda silinir, yok edilir veya anonim hale getirilir.",
+            "Hesabınızı ve yorumlarınızı silmemizi istediğinizde (e-posta ile) hesabınız ve yorumlarınız silinir; rezervasyon kayıtları yasal saklama süresi boyunca tutulur. Verileriniz işleme amacı için gerekli süre ve ilgili mevzuatta öngörülen saklama süreleri boyunca (ör. ticari defter ve fatura belgeleri için 10 yıl) saklanır; sürenin sonunda silinir, yok edilir veya anonim hale getirilir.",
           ],
         },
         {
@@ -134,7 +136,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
         {
           heading: "Sitemizde kullanılanlar",
           body: [
-            "Sitemiz yalnızca site işleyişi için zorunlu olan teknolojileri kullanır: yönetici girişi için oturum çerezi (yalnızca site yöneticileri için ve yalnızca giriş yapıldığında oluşur) ve rezervasyon sihirbazında seçimlerinizin sayfalar arasında korunmasını sağlayan, tarayıcınızı kapattığınızda silinen geçici oturum verisi.",
+            "Sitemiz yalnızca site işleyişi için zorunlu olan teknolojileri kullanır: giriş yaptığınızda oluşan oturum çerezi (müşteri hesabı için 30 gün, yönetici için 12 saat geçerlidir) ve rezervasyon sihirbazında seçimlerinizin sayfalar arasında korunmasını sağlayan, tarayıcınızı kapattığınızda silinen geçici oturum verisi.",
             "Analiz, reklam veya takip amaçlı çerez kullanılmaz; bu nedenle ayrıca bir çerez onay bandı gösterilmez. İleride bu tür bir araç eklenirse bu politika güncellenir ve gerekli onay alınır.",
           ],
         },
@@ -171,6 +173,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
           heading: "4. Ücret ve ödeme",
           body: [
             "Site üzerinde gösterilen ücretler, belirtilen güzergah için sabit transfer ücretidir ve Türk Lirası cinsindendir. Fiyatı gösterilmeyen araç/güzergahlar için fiyat WhatsApp üzerinden bildirilir.",
+            "Yabancı dil sayfalarında gösterilen Euro/Dolar tutarları yalnızca bilgi amaçlı yaklaşık değerlerdir; geçerli ücret Türk Lirası (TL) cinsinden gösterilen sabit ücrettir.",
             "Ödeme yöntemi ve zamanı rezervasyon teyidi sırasında bildirilir. Site üzerinden online kart ödemesi alınmamaktadır.",
             "Belirtilen güzergah dışındaki duraklar, ek bekleme, güzergah değişikliği veya fazladan istenen hizmetler için ek ücret talep edilebilir; bu durumlar önceden Müşteri'ye bildirilir.",
           ],
@@ -203,8 +206,12 @@ function tr(): Record<LegalSlug, LegalDoc> {
           ],
         },
         {
-          heading: "9. Kişisel veriler",
-          body: ["Kişisel verileriniz KVKK Aydınlatma Metni'nde açıklandığı şekilde işlenir."],
+          heading: "9. Hesap ve yorumlar",
+          body: [
+            "Hesap oluşturmak zorunlu değildir; hesapsız da rezervasyon yapılabilir. Hesap bilgilerinizin gizliliğinden ve şifrenizin korunmasından siz sorumlusunuz.",
+            "Yorumlar, Hizmet Sağlayıcı tarafından incelenip onaylandıktan sonra yayınlanır. Hakaret, yasadışı, yanıltıcı veya gerçek bir hizmet deneyimine dayanmayan yorumlar yayınlanmayabilir veya kaldırılabilir. Yorumunuzun yayınlanmasıyla adınızın kısaltılmış hali ve puanınız sitede görünür.",
+            "Kişisel verileriniz KVKK Aydınlatma Metni'nde açıklandığı şekilde işlenir.",
+          ],
         },
         {
           heading: "10. Uyuşmazlıklar",
@@ -238,6 +245,7 @@ function en(): Record<LegalSlug, LegalDoc> {
             "Booking details: pick-up and drop-off addresses, date and time, number of passengers and bags, flight number, selected vehicle, price and any note you write.",
             "Security: IP address, browser/device information and technical logs.",
             "Messages you send us through WhatsApp.",
+            "If you create an account: name, email address and password (the password is stored only in irreversibly hashed form). If you write a review: the review text, rating and a shortened version of your name (e.g. “Ayse Y.”).",
           ],
         },
         {
@@ -245,6 +253,7 @@ function en(): Record<LegalSlug, LegalDoc> {
           body: [
             "Receiving, confirming and carrying out your transfer booking and contacting you when needed.",
             "Pricing, invoicing and accounting.",
+            "Creating and managing your customer account, showing your bookings in it, and publishing reviews on the website after approval.",
             "Meeting legal obligations and establishing, exercising or defending legal claims.",
             "Keeping the website and our systems secure and preventing misuse.",
           ],
@@ -267,7 +276,7 @@ function en(): Record<LegalSlug, LegalDoc> {
         },
         {
           heading: "7. Retention",
-          body: ["Data is kept for as long as needed for the purposes above and for periods required by law (for example 10 years for invoices and accounting records), then deleted, destroyed or anonymised."],
+          body: ["On request (by email) your account and reviews are deleted; booking records are kept for the legal retention period. Data is kept for as long as needed for the purposes above and for periods required by law (for example 10 years for invoices and accounting records), then deleted, destroyed or anonymised."],
         },
         {
           heading: "8. Your rights (KVKK Art. 11)",
@@ -310,7 +319,7 @@ function en(): Record<LegalSlug, LegalDoc> {
         {
           heading: "What we use",
           body: [
-            "Only what is strictly necessary: a session cookie for site administrators (created only after an admin logs in) and temporary session data that keeps your choices in the booking wizard between pages and is erased when you close the browser.",
+            "Only what is strictly necessary: a login session cookie (created only after you sign in; valid for 30 days for customers and 12 hours for administrators) and temporary session data that keeps your choices in the booking wizard between pages and is erased when you close the browser.",
             "We use no analytics, advertising or tracking cookies, so no cookie banner is shown. If this changes, this policy will be updated and consent obtained.",
           ],
         },
@@ -340,6 +349,7 @@ function en(): Record<LegalSlug, LegalDoc> {
           heading: "4. Price and payment",
           body: [
             "Prices on the Site are fixed transfer prices in Turkish Lira for the stated route. For vehicles or routes without a listed price, the price is given via WhatsApp.",
+            "Euro/US dollar amounts shown on non-Turkish pages are approximate and for information only; the binding price is the fixed price in Turkish Lira (TL).",
             "The payment method and timing are communicated at confirmation. No online card payment is taken on the Site.",
             "Extra stops, extended waiting, route changes or additional services may incur extra charges, which will be communicated beforehand.",
           ],
@@ -367,7 +377,14 @@ function en(): Record<LegalSlug, LegalDoc> {
           heading: "8. Liability",
           body: ["The Provider performs the service with due care and in line with applicable law. It is not liable for indirect losses caused by delays beyond its control (traffic, weather, roadworks) unless there is intent or gross negligence. This does not limit consumer rights under mandatory law."],
         },
-        { heading: "9. Personal data", body: ["Personal data is processed as described in the KVKK notice."] },
+        {
+          heading: "9. Account and reviews",
+          body: [
+            "An account is optional; you can also book without one. You are responsible for keeping your account details and password confidential.",
+            "Reviews are published after the Provider has checked and approved them. Reviews that are abusive, unlawful, misleading or not based on a real service experience may be rejected or removed. When published, a shortened version of your name and your rating appear on the website.",
+            "Personal data is processed as described in the KVKK notice.",
+          ],
+        },
         {
           heading: "10. Governing law and disputes",
           body: ["Turkish law applies. For consumer complaints, Consumer Arbitration Committees and Consumer Courts are competent within the applicable monetary limits."],

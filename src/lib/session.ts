@@ -4,7 +4,10 @@ import { SignJWT, jwtVerify, type JWTPayload } from "jose";
 export const SESSION_COOKIE = "mvt_admin";
 export const SESSION_MAX_AGE = 60 * 60 * 12; // 12 hours
 
-type TokenType = "admin" | "quote";
+export const CUSTOMER_COOKIE = "mvt_customer";
+export const CUSTOMER_MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+
+type TokenType = "admin" | "quote" | "customer";
 
 function secretKey(): Uint8Array {
   const secret = process.env.AUTH_SECRET;
