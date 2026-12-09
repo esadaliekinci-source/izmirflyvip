@@ -28,12 +28,12 @@ openssl rand -base64 48                       # çıktıyı AUTH_SECRET olarak y
 
 ## Görünüm
 
-Arka plan (`src/components/LuxBackground.tsx`): İzmir fotoğrafları yavaşça birbirine geçer, üstte altın renkli yıldızlar yanıp söner. Fotoğraflar `public/bg/show-*.webp`. Yazı rengi (şampanya altını) `tailwind.config.ts` içindeki `white` rengidir; başlıklar `globals.css` içinde altın.
+Arka plan (`src/components/LuxBackground.tsx`): İzmir fotoğrafları yavaşça birbirine geçer, üstte altın renkli yıldızlar yanıp söner. Fotoğraflar `public/bg/show-*.webp`; kendi yüksek çözünürlüklü fotoğraflarınızı aynı adlarla (veya `LuxBackground.tsx` içindeki listeyi değiştirerek) koyabilirsiniz, site otomatik küçültüp optimize eder. Metin rengi `tailwind.config.ts` içindeki `white`, başlıklar altın; yazı boyutu `globals.css` içindeki `html { font-size }`.
 
 ## Hesap, yorum ve döviz
 
 - **Fiyat listesi:** `/prices` (menüde “Fiyatlar”): tüm bölgeler ve araç fiyatları, her dilde.
-- **Döviz:** /admin → Güzergahlar & Fiyatlar → “Döviz kuru” kutusuna 1 € ve 1 $ kaç TL olduğunu yazın. Almanca, İngilizce ve Rusça sayfalarda fiyatın yanında “≈ €32 · $35” görünür. Geçerli fiyat her zaman TL'dir. Kur yazmazsanız yalnızca TL görünür.
+- **Döviz:** yabancı dil sayfalarında fiyatın yanında yaklaşık € $ £ ₽ tutarı görünür. Kurlar **internetten canlı** alınır (ücretsiz, anahtar gerekmez, saatte bir yenilenir). Sabit kur isterseniz /admin → Güzergahlar & Fiyatlar → “Döviz kuru” kutusuna yazın; boş bırakırsanız canlı kur kullanılır. Geçerli fiyat her zaman TL'dir.
 - **Hesap:** `/account` sayfasında e-posta + şifre ile kayıt ve giriş. Hesap zorunlu değildir; hesapla girenlerin adı/e-postası rezervasyon formuna otomatik gelir ve rezervasyonlarını görürler.
 - **Yorumlar:** anasayfada. Yorum yazmak için giriş gerekir. Yorumlar **sizin onayınıza kadar görünmez**: /admin → Yorumlar → Yayınla / Reddet / Sil.
 - Güncelleme sonrası veritabanına yeni tabloları ekleyin: `npx prisma migrate deploy` (Neon/Supabase adresleri `.env` içindeyken). `npm run dev` bunu kendisi yapar.

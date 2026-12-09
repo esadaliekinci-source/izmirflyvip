@@ -1,16 +1,25 @@
 import type { Locale } from "./i18n/config";
 
-/** TL per 1 unit of each currency, set by the owner in the admin panel. Missing = not shown. */
-export type Rates = { EUR?: number; USD?: number };
-export const CURRENCIES = ["EUR", "USD"] as const;
+export const CURRENCIES = ["EUR", "USD", "GBP", "RUB"] as const;
+export type Currency = (typeof CURRENCIES)[number];
+
+/** TL per 1 unit of each currency. Live from the internet, or typed by the owner in the admin panel. */
+export type Rates = Partial<Record<Currency, number>>;
+
+/** Which currencies each language shows next to the TL price (Turkish visitors see TL only). */
+const SHOWN: Record<Locale, Currency[]> = {
+  tr: [],
+  en: ["USD", "EUR", "GBP"],
+  de: ["EUR", "USD"],
+  ru: ["RUB", "USD", "EUR"],
+};
 
 const INTL: Record<Locale, string> = { tr: "tr-TR", en: "en-GB", de: "de-DE", ru: "ru-RU" };
 
-/** Indicative converted amounts for a TL price, e.g. ["€32", "$35"]. Empty for Turkish visitors or without rates. */
+/** Indicative converted amounts for a TL price, e.g. ["$32", "€30"]. Empty for Turkish visitors or without rates. */
 export function approxAmounts(tl: number, rates: Rates, locale: Locale): string[] {
-  if (locale === "tr") return [];
   const out: string[] = [];
-  for (const code of CURRENCIES) {
+  for (const code of SHOWN[locale]) {
     const rate = rates[code];
     if (!rate || rate <= 0) continue;
     out.push(

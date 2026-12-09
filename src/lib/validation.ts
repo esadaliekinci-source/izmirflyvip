@@ -82,8 +82,10 @@ export const reviewSchema = z.object({
 
 export const reviewStatusSchema = z.object({ status: z.enum(["PENDING", "APPROVED", "REJECTED"]) });
 
-/** TL per 1 unit of the currency; null removes the rate (converted amounts are then hidden). */
+/** Optional manual TL-per-unit overrides; null removes the override (the live rate is used again). */
 export const ratesSchema = z.object({
   EUR: z.number().positive().max(100_000).nullable(),
   USD: z.number().positive().max(100_000).nullable(),
+  GBP: z.number().positive().max(100_000).nullable(),
+  RUB: z.number().positive().max(100_000).nullable(),
 });

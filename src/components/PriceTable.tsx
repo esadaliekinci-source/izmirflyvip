@@ -96,7 +96,14 @@ export default function PriceTable({
       </div>
 
       <p className="mt-4 text-sm text-white/55">{dict.prices.note}</p>
-      {locale !== "tr" && <p className="mt-1 text-xs text-white/40">{dict.currency.note}</p>}
+      {locale !== "tr" && (
+        <p className="mt-1 text-xs text-white/40">
+          {dict.currency.note}{" "}
+          <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">
+            Rates by Exchange Rate API
+          </a>
+        </p>
+      )}
 
       <Link href={localePath(locale, "/transfer")} className="btn-gold mt-8 inline-flex">
         {dict.prices.cta}

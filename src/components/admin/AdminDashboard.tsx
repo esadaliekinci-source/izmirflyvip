@@ -634,18 +634,21 @@ function ReviewsTab() {
   );
 }
 
-/** Owner sets how many TL one EUR / USD is worth; the site then shows approximate converted prices. */
+const RATE_CODES = ["EUR", "USD", "GBP", "RUB"] as const;
+type RateRow = Record<(typeof RATE_CODES)[number], { manual: number | null; live: number | null }>;
+
+/** Converted prices use LIVE exchange rates automatically; the owner may type a fixed rate to override one. */
 function RatesCard() {
-  const [eur, setEur] = useState("");
-  const [usd, setUsd] = useState("");
+  const [rows, setRows] = useState<RateRow | null>(null);
+  const [vals, setVals] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    api<{ rates: { EUR: number | null; USD: number | null } }>("/api/admin/settings")
+    api<{ rates: RateRow }>("/api/admin/settings")
       .then(({ rates }) => {
-        setEur(rates.EUR ? String(rates.EUR) : "");
-        setUsd(rates.USD ? String(rates.USD) : "");
+        setRows(rates);
+        setVals(Object.fromEntries(RATE_CODES.map((c) => [c, rates[c].manual ? String(rates[c].manual) : ""])));
       })
       .catch(() => {});
   }, []);
@@ -656,13 +659,16 @@ function RatesCard() {
   };
 
   async function save() {
-    const e = parse(eur);
-    const u = parse(usd);
-    if (e === undefined || u === undefined) return setMsg("Geçerli bir sayı girin (ör. 38,50).");
+    const body: Record<string, number | null> = {};
+    for (const c of RATE_CODES) {
+      const n = parse(vals[c] ?? "");
+      if (n === undefined) return setMsg("Geçerli bir sayı girin (ör. 38,50) veya boş bırakın.");
+      body[c] = n;
+    }
     setBusy(true);
     try {
-      await api("/api/admin/settings", { method: "PUT", body: JSON.stringify({ EUR: e, USD: u }) });
-      setMsg("Kaydedildi. Yabancı dil sayfalarında yaklaşık € / $ tutarı görünür.");
+      await api("/api/admin/settings", { method: "PUT", body: JSON.stringify(body) });
+      setMsg("Kaydedildi.");
     } catch (err) {
       setMsg(describeError(err));
     } finally {
@@ -673,18 +679,23 @@ function RatesCard() {
   return (
     <div className="card mb-6 p-5">
       <p className="text-sm font-semibold">Döviz kuru (yabancı dil ziyaretçileri için)</p>
-      <p className="mt-1 text-xs leading-relaxed text-white/55">
-        1 € ve 1 $ kaç TL? Girdiğiniz kurla fiyatların yanında “≈ €32 · $35” gibi yaklaşık tutar gösterilir. Türkçe sayfada görünmez. Boş bırakırsanız o para birimi gösterilmez.
+      <p className="mt-1 text-xs leading-relaxed text-white/60">
+        Fiyatların yanındaki yaklaşık € / $ / £ / ₽ tutarları <strong>canlı kurdan</strong> otomatik hesaplanır (saatte bir yenilenir). Sabit bir kur kullanmak isterseniz kutuya yazın, boş bırakırsanız canlı kur kullanılır. Türkçe sayfada görünmez.
       </p>
       <div className="mt-4 flex flex-wrap items-end gap-3">
-        <div>
-          <label htmlFor="rate-eur" className="label">1 EUR = ? TL</label>
-          <input id="rate-eur" inputMode="decimal" value={eur} onChange={(e) => setEur(e.target.value)} className="field w-32" />
-        </div>
-        <div>
-          <label htmlFor="rate-usd" className="label">1 USD = ? TL</label>
-          <input id="rate-usd" inputMode="decimal" value={usd} onChange={(e) => setUsd(e.target.value)} className="field w-32" />
-        </div>
+        {RATE_CODES.map((c) => (
+          <div key={c}>
+            <label htmlFor={`rate-${c}`} className="label">1 {c} = ? TL</label>
+            <input
+              id={`rate-${c}`}
+              inputMode="decimal"
+              value={vals[c] ?? ""}
+              onChange={(e) => setVals((v) => ({ ...v, [c]: e.target.value }))}
+              placeholder={rows?.[c].live ? `canlı: ${rows[c].live!.toFixed(2)}` : "canlı"}
+              className="field w-36"
+            />
+          </div>
+        ))}
         <button type="button" onClick={() => void save()} disabled={busy} className="btn-gold !px-4 !py-2.5">
           {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Kaydet
         </button>
