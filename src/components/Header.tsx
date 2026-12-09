@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/config";
 import { localePath, stripLocale } from "@/lib/i18n/config";
 import { useI18n } from "./I18nProvider";
+import CurrencySwitcher from "./CurrencySwitcher";
 import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
 
@@ -67,7 +68,8 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden lg:block">
+          <div className="hidden items-center gap-2 lg:flex">
+            <CurrencySwitcher />
             <LanguageSwitcher />
           </div>
           <Link
@@ -118,8 +120,9 @@ export default function Header() {
               <Link href={localePath(locale, "/account")} className="rounded-xl px-4 py-3 text-base font-medium text-white/80 hover:bg-white/5">
                 {dict.nav.account}
               </Link>
-              <div className="mt-4">
+              <div className="mt-4 space-y-3">
                 <LanguageSwitcher variant="inline" />
+                <CurrencySwitcher variant="inline" />
               </div>
               <Link href={localePath(locale, "/transfer")} className="btn-gold mt-5">
                 {dict.nav.book}

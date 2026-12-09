@@ -20,7 +20,7 @@ export default function PriceTable({
   vehicles: { id: string; name: string; capacity: number }[];
   rows: Row[];
 }) {
-  const { dict, locale, rates } = useI18n();
+  const { dict, locale, rates, currency } = useI18n();
   const router = useRouter();
   const [q, setQ] = useState("");
   const needle = q.trim().toLocaleLowerCase(locale);
@@ -64,7 +64,7 @@ export default function PriceTable({
                 <td className="p-4 font-medium">{r.name}</td>
                 {vehicles.map((v) => {
                   const price = r.prices[v.id];
-                  const approx = price ? approxAmounts(price, rates, locale) : [];
+                  const approx = price ? approxAmounts(price, rates, locale, currency) : [];
                   return (
                     <td key={v.id} className="p-4">
                       {price ? (
