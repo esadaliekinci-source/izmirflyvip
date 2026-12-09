@@ -5,6 +5,8 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Every text-white / border-white / bg-white utility becomes warm champagne gold (VIP look).
+        white: "#F6E7B4",
         ink: "#060A14",
         navy: { DEFAULT: "#0B1226", 800: "#101A33", 700: "#17233F" },
         gold: { DEFAULT: "#D4AF5A", light: "#F0DCA0", dark: "#A77F2E" },

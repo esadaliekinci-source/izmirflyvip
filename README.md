@@ -26,6 +26,10 @@ npm run hash-password -- "yeni-sifreniz"      # çıktıyı ADMIN_PASSWORD_HASH 
 openssl rand -base64 48                       # çıktıyı AUTH_SECRET olarak yazın
 ```
 
+## Görünüm
+
+Arka plan (`src/components/LuxBackground.tsx`): İzmir fotoğrafları yavaşça birbirine geçer, üstte altın renkli yıldızlar yanıp söner. Fotoğraflar `public/bg/show-*.webp`. Yazı rengi (şampanya altını) `tailwind.config.ts` içindeki `white` rengidir; başlıklar `globals.css` içinde altın.
+
 ## Hesap, yorum ve döviz
 
 - **Fiyat listesi:** `/prices` (menüde “Fiyatlar”): tüm bölgeler ve araç fiyatları, her dilde.

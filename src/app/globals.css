@@ -20,7 +20,16 @@ h1,
 h2,
 h3,
 .eyebrow {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Headings are gold by default; any text-* class on the element still wins. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: #f0dca0;
+  }
 }
 
 ::selection {
@@ -38,7 +47,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .glass {
-    @apply border border-white/10 bg-ink/45 backdrop-blur-md;
+    @apply border border-white/15 bg-ink/60 backdrop-blur-md;
   }
   .card {
     @apply glass rounded-3xl shadow-card;
@@ -91,17 +100,37 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   }
 }
 
-/* Site-wide backdrop: small photo islands drift gently. */
-.island {
-  background-repeat: no-repeat;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14);
-  animation: island-float var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
-  will-change: transform;
+/* Site-wide backdrop: photos cross-fade slowly, gold stars twinkle. */
+.lux-slide {
+  opacity: 0;
+  will-change: opacity, transform;
+  animation: lux-fade var(--cycle, 72s) linear var(--delay, 0s) infinite, lux-zoom var(--zoom, 27s) ease-in-out var(--delay, 0s) infinite alternate;
 }
-@keyframes island-float {
-  from { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
-  to { transform: translate3d(6px, -16px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
+.lux-slide:first-of-type {
+  opacity: 1;
+}
+@keyframes lux-fade {
+  0% { opacity: 0; }
+  3% { opacity: 1; }
+  13% { opacity: 1; }
+  16.5% { opacity: 0; }
+  100% { opacity: 0; }
+}
+@keyframes lux-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+.lux-star {
+  opacity: 0.2;
+  box-shadow: 0 0 6px rgba(240, 220, 160, 0.9);
+  animation: lux-twinkle var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
+}
+@keyframes lux-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.25); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .island { animation: none !important; }
+  .lux-slide { animation: none !important; }
+  .lux-slide:not(:first-of-type) { display: none; }
+  .lux-star { animation: none !important; opacity: 0.5; }
 }
