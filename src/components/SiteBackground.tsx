@@ -46,21 +46,36 @@ function rng(seed: number) {
   };
 }
 
-const COLS = 8;
-const ROWS = 6;
+const COLS = 6;
+const ROWS = 4;
 
 const ISLANDS = (() => {
   const r = rng(20261204);
   const keys = Object.keys(PHOTOS) as PhotoKey[];
   // A shuffled "bag" with every photo equally often, so neighbours rarely show the same picture.
-  const bag: PhotoKey[] = Array.from({ length: COLS * ROWS }, (_, i) => keys[i % keys.length]);
+  const bag: PhotoKey[] = Array.from(
+    { length: COLS * ROWS },
+    (_, i) => keys[i % keys.length],
+  );
   for (let i = bag.length - 1; i > 0; i--) {
     const k = Math.floor(r() * (i + 1));
     [bag[i], bag[k]] = [bag[k], bag[i]];
   }
   const out: {
-    left: number; top: number; size: number; ratio: number; blob: string; photo: PhotoKey; zoom: number; x: number; y: number;
-    dur: number; delay: number; rot: number; opacity: number; mobile: boolean;
+    left: number;
+    top: number;
+    size: number;
+    ratio: number;
+    blob: string;
+    photo: PhotoKey;
+    zoom: number;
+    x: number;
+    y: number;
+    dur: number;
+    delay: number;
+    rot: number;
+    opacity: number;
+    mobile: boolean;
   }[] = [];
   let n = 0;
   for (let row = 0; row < ROWS; row++) {
@@ -68,7 +83,8 @@ const ISLANDS = (() => {
       const left = ((col + 0.15 + r() * 0.7) / COLS) * 100;
       const top = ((row + 0.15 + r() * 0.7) / ROWS) * 100;
       out.push({
-        left, top,
+        left,
+        top,
         size: 4.5 + r() * 4.5, // vw
         ratio: 0.75 + r() * 0.5,
         blob: BLOBS[Math.floor(r() * BLOBS.length)],
@@ -80,7 +96,7 @@ const ISLANDS = (() => {
         delay: -r() * 14,
         rot: (r() - 0.5) * 8,
         opacity: 0.55 + r() * 0.3,
-        mobile: (row + col) % 2 === 0,
+        mobile: r() < 0.35,
       });
       n++;
     }
@@ -90,7 +106,11 @@ const ISLANDS = (() => {
 
 export default function SiteBackground() {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-ink"
+      style={{ contain: "paint" }}
+    >
       {/* the "sea" */}
       <div className="absolute inset-0 bg-[radial-gradient(900px_600px_at_15%_10%,rgba(30,50,100,0.45),transparent),radial-gradient(800px_600px_at_90%_85%,rgba(60,45,15,0.35),transparent)]" />
 

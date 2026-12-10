@@ -1,6 +1,6 @@
 "use client";
 
-import { Car, Check, ClipboardList, Loader2, LogOut, MapPinned, MessageSquare, Plus, Save, Star, Trash2, X } from "lucide-react";
+import { Car, ClipboardList, Loader2, LogOut, MapPinned, Plus, Save, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState, type ChangeEvent, type ReactNode } from "react";
 import { ApiError, api } from "@/lib/client-api";
 import { cn } from "@/lib/cn";
@@ -516,195 +516,6 @@ function DestinationRow({
   );
 }
 
-type AdminReview = {
-  id: string;
-  authorName: string;
-  email: string;
-  rating: number;
-  text: string;
-  locale: string;
-  status: "PENDING" | "APPROVED" | "REJECTED";
-  createdAt: string;
-};
-
-const REVIEW_LABELS = { PENDING: "Onay bekliyor", APPROVED: "Yayında", REJECTED: "Reddedildi" } as const;
-
-function ReviewsTab() {
-  const [reviews, setReviews] = useState<AdminReview[] | null>(null);
-  const [filter, setFilter] = useState<"ALL" | AdminReview["status"]>("PENDING");
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    try {
-      setReviews((await api<{ reviews: AdminReview[] }>("/api/admin/reviews")).reviews);
-      setError(null);
-    } catch (e) {
-      setError(describeError(e));
-    }
-  }, []);
-  useEffect(() => {
-    void load();
-  }, [load]);
-
-  async function setStatus(id: string, status: AdminReview["status"]) {
-    try {
-      await api(`/api/admin/reviews/${id}`, { method: "PATCH", body: JSON.stringify({ status }) });
-      await load();
-    } catch (e) {
-      setError(describeError(e));
-    }
-  }
-  async function remove(id: string) {
-    if (!window.confirm("Bu yorum kalıcı olarak silinsin mi?")) return;
-    try {
-      await api(`/api/admin/reviews/${id}`, { method: "DELETE" });
-      await load();
-    } catch (e) {
-      setError(describeError(e));
-    }
-  }
-
-  const shown = (reviews ?? []).filter((r) => filter === "ALL" || r.status === filter);
-  const pending = (reviews ?? []).filter((r) => r.status === "PENDING").length;
-
-  return (
-    <div>
-      <p className="text-sm leading-relaxed text-white/60">
-        Müşteri yorumları siz onaylayana kadar sitede görünmez. <strong className="text-white/80">Yayınla</strong> ile sitede görünür, <strong className="text-white/80">Reddet</strong> ile gizli kalır.
-      </p>
-      <div className="mt-5 flex flex-wrap gap-2">
-        {(["PENDING", "APPROVED", "REJECTED", "ALL"] as const).map((f) => (
-          <button
-            key={f}
-            type="button"
-            onClick={() => setFilter(f)}
-            className={cn(
-              "rounded-xl border px-3 py-1.5 text-sm font-semibold transition",
-              filter === f ? "border-gold bg-gold/15 text-gold" : "border-white/15 text-white/70 hover:bg-white/10",
-            )}
-          >
-            {f === "ALL" ? "Tümü" : REVIEW_LABELS[f]}
-            {f === "PENDING" && pending > 0 ? ` (${pending})` : ""}
-          </button>
-        ))}
-      </div>
-
-      {error && <p role="alert" className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>}
-
-      {reviews === null ? (
-        <div className="flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-gold" /></div>
-      ) : shown.length === 0 ? (
-        <p className="mt-8 text-center text-white/50">Yorum yok.</p>
-      ) : (
-        <ul className="mt-5 space-y-3">
-          {shown.map((r) => (
-            <li key={r.id} className="card p-5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="font-semibold">
-                  {r.authorName} <span className="text-xs font-normal text-white/45">· {r.email} · {r.locale.toUpperCase()} · {formatDate(r.createdAt.slice(0, 10))}</span>
-                </p>
-                <span className="inline-flex items-center gap-0.5" aria-label={`${r.rating} / 5`}>
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <Star key={n} className={cn("h-4 w-4", n <= r.rating ? "fill-gold text-gold" : "text-white/25")} />
-                  ))}
-                </span>
-              </div>
-              <p className="mt-3 whitespace-pre-line text-sm text-white/80">{r.text}</p>
-              <div className="mt-4 flex flex-wrap items-center gap-2">
-                <span className="mr-2 text-xs text-white/50">{REVIEW_LABELS[r.status]}</span>
-                {r.status !== "APPROVED" && (
-                  <button type="button" onClick={() => void setStatus(r.id, "APPROVED")} className="btn-gold !px-3 !py-1.5 text-sm">
-                    <Check className="h-4 w-4" /> Yayınla
-                  </button>
-                )}
-                {r.status !== "REJECTED" && (
-                  <button type="button" onClick={() => void setStatus(r.id, "REJECTED")} className="btn-ghost !px-3 !py-1.5 text-sm">
-                    <X className="h-4 w-4" /> Reddet
-                  </button>
-                )}
-                <button type="button" onClick={() => void remove(r.id)} className="btn-ghost !px-3 !py-1.5 text-sm text-red-300">
-                  <Trash2 className="h-4 w-4" /> Sil
-                </button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
-
-const RATE_CODES = ["EUR", "USD", "GBP", "RUB"] as const;
-type RateRow = Record<(typeof RATE_CODES)[number], { manual: number | null; live: number | null }>;
-
-/** Converted prices use LIVE exchange rates automatically; the owner may type a fixed rate to override one. */
-function RatesCard() {
-  const [rows, setRows] = useState<RateRow | null>(null);
-  const [vals, setVals] = useState<Record<string, string>>({});
-  const [msg, setMsg] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    api<{ rates: RateRow }>("/api/admin/settings")
-      .then(({ rates }) => {
-        setRows(rates);
-        setVals(Object.fromEntries(RATE_CODES.map((c) => [c, rates[c].manual ? String(rates[c].manual) : ""])));
-      })
-      .catch(() => {});
-  }, []);
-
-  const parse = (v: string) => {
-    const n = Number(v.replace(",", "."));
-    return v.trim() === "" ? null : Number.isFinite(n) && n > 0 ? n : undefined;
-  };
-
-  async function save() {
-    const body: Record<string, number | null> = {};
-    for (const c of RATE_CODES) {
-      const n = parse(vals[c] ?? "");
-      if (n === undefined) return setMsg("Geçerli bir sayı girin (ör. 38,50) veya boş bırakın.");
-      body[c] = n;
-    }
-    setBusy(true);
-    try {
-      await api("/api/admin/settings", { method: "PUT", body: JSON.stringify(body) });
-      setMsg("Kaydedildi.");
-    } catch (err) {
-      setMsg(describeError(err));
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="card mb-6 p-5">
-      <p className="text-sm font-semibold">Döviz kuru (yabancı dil ziyaretçileri için)</p>
-      <p className="mt-1 text-xs leading-relaxed text-white/60">
-        Fiyatların yanındaki yaklaşık € / $ / £ / ₽ tutarları <strong>canlı kurdan</strong> otomatik hesaplanır (saatte bir yenilenir). Sabit bir kur kullanmak isterseniz kutuya yazın, boş bırakırsanız canlı kur kullanılır. Türkçe sayfada görünmez.
-      </p>
-      <div className="mt-4 flex flex-wrap items-end gap-3">
-        {RATE_CODES.map((c) => (
-          <div key={c}>
-            <label htmlFor={`rate-${c}`} className="label">1 {c} = ? TL</label>
-            <input
-              id={`rate-${c}`}
-              inputMode="decimal"
-              value={vals[c] ?? ""}
-              onChange={(e) => setVals((v) => ({ ...v, [c]: e.target.value }))}
-              placeholder={rows?.[c].live ? `canlı: ${rows[c].live!.toFixed(2)}` : "canlı"}
-              className="field w-36"
-            />
-          </div>
-        ))}
-        <button type="button" onClick={() => void save()} disabled={busy} className="btn-gold !px-4 !py-2.5">
-          {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />} Kaydet
-        </button>
-      </div>
-      {msg && <p className="mt-3 text-xs text-white/60">{msg}</p>}
-    </div>
-  );
-}
-
 export function RoutesTab() {
   const [destinations, setDestinations] = useState<AdminDestination[] | null>(null);
   const [vehicles, setVehicles] = useState<AdminVehicle[] | null>(null);
@@ -735,7 +546,6 @@ export function RoutesTab() {
 
   return (
     <div>
-      <RatesCard />
       <p className="text-sm leading-relaxed text-white/60">
         Fiyatlar İzmir Havalimanı ile bölge arasındaki <strong className="text-white/80">sabit transfer ücretidir</strong> ve iki yön için de geçerlidir.
         Bir aracın fiyatı boş bırakılırsa müşteri o güzergahta o aracı online seçemez, “fiyat için iletişime geçin” görür.
@@ -791,7 +601,7 @@ export function RoutesTab() {
 // ------------------------------------------------------------------ Shell
 
 export default function AdminDashboard() {
-  const [tab, setTab] = useState<"bookings" | "routes" | "vehicles" | "reviews">("bookings");
+  const [tab, setTab] = useState<"bookings" | "routes" | "vehicles">("bookings");
 
   async function logout() {
     try {
@@ -805,7 +615,6 @@ export default function AdminDashboard() {
     { id: "bookings" as const, label: "Rezervasyonlar", icon: ClipboardList },
     { id: "routes" as const, label: "Güzergahlar & Fiyatlar", icon: MapPinned },
     { id: "vehicles" as const, label: "Araçlar", icon: Car },
-    { id: "reviews" as const, label: "Yorumlar", icon: MessageSquare },
   ];
 
   return (
@@ -821,7 +630,7 @@ export default function AdminDashboard() {
       </header>
 
       <main className="container-x max-w-6xl py-8">
-        <div className="mb-8 flex flex-wrap gap-2" role="tablist">
+        <div className="mb-8 flex gap-2" role="tablist">
           {tabs.map((t) => (
             <button
               key={t.id}
@@ -840,7 +649,7 @@ export default function AdminDashboard() {
           ))}
         </div>
 
-        {tab === "bookings" ? <BookingsTab /> : tab === "routes" ? <RoutesTab /> : tab === "reviews" ? <ReviewsTab /> : <VehiclesTab />}
+        {tab === "bookings" ? <BookingsTab /> : tab === "routes" ? <RoutesTab /> : <VehiclesTab />}
       </main>
     </div>
   );

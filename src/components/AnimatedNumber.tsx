@@ -3,9 +3,18 @@
 import { animate, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { formatNumber } from "@/lib/pricing";
+import type { Locale } from "@/lib/i18n/config";
 
 /** Counts up to `value` (used for the price). */
-export default function AnimatedNumber({ value, duration = 0.9 }: { value: number; duration?: number }) {
+export default function AnimatedNumber({
+  value,
+  locale = "tr",
+  duration = 0.9,
+}: {
+  value: number;
+  locale?: Locale;
+  duration?: number;
+}) {
   const reduce = useReducedMotion();
   const [display, setDisplay] = useState(reduce ? value : 0);
   const from = useRef(0);
@@ -26,5 +35,5 @@ export default function AnimatedNumber({ value, duration = 0.9 }: { value: numbe
     return () => controls.stop();
   }, [value, duration, reduce]);
 
-  return <span className="tabular-nums">{formatNumber(display)}</span>;
+  return <span className="tabular-nums">{formatNumber(display, locale)}</span>;
 }

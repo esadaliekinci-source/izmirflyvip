@@ -8,12 +8,6 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
-enum ReviewStatus {
-  PENDING
-  APPROVED
-  REJECTED
-}
-
 enum BookingStatus {
   PENDING
   CONFIRMED
@@ -73,7 +67,6 @@ model Booking {
   passengerCount  Int
   luggageCount    Int
   vehicleId       String?
-  customerId      String?
   vehicleName     String
   price           Int
   status          BookingStatus @default(PENDING)
@@ -83,44 +76,8 @@ model Booking {
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
 
-  vehicle  Vehicle?  @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
-  customer Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  vehicle Vehicle? @relation(fields: [vehicleId], references: [id], onDelete: SetNull)
 
-  @@index([customerId])
   @@index([status, createdAt])
   @@index([date])
-}
-
-/// A website customer account (email + password). Optional for booking, needed to write reviews.
-model Customer {
-  id           String    @id @default(cuid())
-  email        String    @unique
-  name         String
-  passwordHash String
-  createdAt    DateTime  @default(now())
-  bookings     Booking[]
-  reviews      Review[]
-}
-
-/// A customer comment with 1-5 stars. Only APPROVED reviews are public (the owner approves in /admin).
-model Review {
-  id         String       @id @default(cuid())
-  customerId String
-  authorName String
-  rating     Int
-  text       String
-  locale     String       @default("tr")
-  status     ReviewStatus @default(PENDING)
-  createdAt  DateTime     @default(now())
-  customer   Customer     @relation(fields: [customerId], references: [id], onDelete: Cascade)
-
-  @@index([status, createdAt])
-  @@index([customerId])
-}
-
-/// Small key/value settings, e.g. exchange rates ("rate_EUR" = TL per 1 EUR).
-model Setting {
-  key       String   @id
-  value     String
-  updatedAt DateTime @updatedAt
 }

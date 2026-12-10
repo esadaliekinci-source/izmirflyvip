@@ -26,19 +26,6 @@ npm run hash-password -- "yeni-sifreniz"      # çıktıyı ADMIN_PASSWORD_HASH 
 openssl rand -base64 48                       # çıktıyı AUTH_SECRET olarak yazın
 ```
 
-## Görünüm
-
-Arka plan (`src/components/LuxBackground.tsx`): İzmir fotoğrafları yavaşça birbirine geçer, üstte altın renkli yıldızlar yanıp söner. Fotoğraflar `public/bg/show-*.webp`; kendi yüksek çözünürlüklü fotoğraflarınızı aynı adlarla (veya `LuxBackground.tsx` içindeki listeyi değiştirerek) koyabilirsiniz, site otomatik küçültüp optimize eder. Metin rengi `tailwind.config.ts` içindeki `white`, başlıklar altın; yazı boyutu `globals.css` içindeki `html { font-size }`.
-
-## Hesap, yorum ve döviz
-
-- **Fiyat listesi:** `/prices` (menüde “Fiyatlar”): tüm bölgeler ve araç fiyatları, her dilde.
-- **Döviz:** yabancı dil sayfalarında fiyatın yanında yaklaşık € $ £ ₽ tutarı görünür. Kurlar **internetten canlı** alınır (ücretsiz, anahtar gerekmez, saatte bir yenilenir). Sabit kur isterseniz /admin → Güzergahlar & Fiyatlar → “Döviz kuru” kutusuna yazın; boş bırakırsanız canlı kur kullanılır. Geçerli fiyat her zaman TL'dir.
-- **Hesap:** `/account` sayfasında e-posta + şifre ile kayıt ve giriş. Hesap zorunlu değildir; hesapla girenlerin adı/e-postası rezervasyon formuna otomatik gelir ve rezervasyonlarını görürler.
-- **Yorumlar:** anasayfada. Yorum yazmak için giriş gerekir. Yorumlar **sizin onayınıza kadar görünmez**: /admin → Yorumlar → Yayınla / Reddet / Sil.
-- Güncelleme sonrası veritabanına yeni tabloları ekleyin: `npx prisma migrate deploy` (Neon/Supabase adresleri `.env` içindeyken). `npm run dev` bunu kendisi yapar.
-- Not: e-posta doğrulaması yoktur (e-posta servisi/API gerektirir). Sahte hesaplara karşı yorumlar onaya bağlıdır.
-
 ## Hızlı düzenleme (Ctrl + Shift + L)
 
 Sitenin herhangi bir sayfasında **Ctrl + Shift + L** tuşlarına basın: güzergah ve fiyat düzenleme penceresi açılır

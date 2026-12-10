@@ -11,7 +11,12 @@ type TextFieldProps = {
   onChange: (value: string) => void;
 };
 
-export function DateField({ label, value, min, onChange }: TextFieldProps & { min?: string }) {
+export function DateField({
+  label,
+  value,
+  min,
+  onChange,
+}: TextFieldProps & { min?: string }) {
   const id = useId();
   return (
     <div>
@@ -19,7 +24,10 @@ export function DateField({ label, value, min, onChange }: TextFieldProps & { mi
         {label}
       </label>
       <div className="relative">
-        <CalendarDays className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
+        <CalendarDays
+          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+          aria-hidden="true"
+        />
         <input
           id={id}
           type="date"
@@ -42,7 +50,10 @@ export function TimeField({ label, value, onChange }: TextFieldProps) {
         {label}
       </label>
       <div className="relative">
-        <Clock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
+        <Clock
+          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+          aria-hidden="true"
+        />
         <input
           id={id}
           type="time"
@@ -71,7 +82,8 @@ export function PassengerStepper({
   const { dict } = useI18n();
   const id = useId();
   const tooMany = warnAbove !== undefined && value > warnAbove;
-  const step = "flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-gold hover:text-ink active:scale-95 disabled:opacity-40";
+  const step =
+    "flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-gold hover:text-ink active:scale-95 disabled:opacity-40";
 
   return (
     <div>
@@ -79,8 +91,12 @@ export function PassengerStepper({
         {label}
       </label>
       <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-[7px]">
-        <Users className="ml-2 h-4 w-4 text-gold" />
-        <span id={id} className="flex-1 text-center text-[15px] font-semibold tabular-nums" aria-live="polite">
+        <Users className="ml-2 h-4 w-4 text-gold" aria-hidden="true" />
+        <span
+          id={id}
+          className="flex-1 text-center text-[15px] font-semibold tabular-nums"
+          aria-live="polite"
+        >
           {value}
         </span>
         <button
@@ -90,7 +106,7 @@ export function PassengerStepper({
           disabled={value <= 1}
           onClick={() => onChange(Math.max(1, value - 1))}
         >
-          <Minus className="h-4 w-4" />
+          <Minus className="h-4 w-4" aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -99,7 +115,7 @@ export function PassengerStepper({
           disabled={value >= 50}
           onClick={() => onChange(Math.min(50, value + 1))}
         >
-          <Plus className="h-4 w-4" />
+          <Plus className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
       {tooMany && (

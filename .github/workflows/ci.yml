@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    name: Typecheck, lint, test & build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: transfer
+          POSTGRES_PASSWORD: transfer
+          POSTGRES_DB: transfer
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U transfer"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      DATABASE_URL: postgresql://transfer:transfer@localhost:5432/transfer?schema=public
+      DIRECT_URL: postgresql://transfer:transfer@localhost:5432/transfer?schema=public
+      AUTH_SECRET: ci-only-secret-0123456789abcdef0123456789abcdef
+      ADMIN_EMAIL: ci@example.com
+      ADMIN_PASSWORD_HASH: "scrypt:59c62ccdfa557703135a72789141e55c:105eb1731c24b947ca371ea28349c9f6948a135dd2f092b712ef9d348ce8cfa38ed9353c152fcde71a8a736d6d1171cae8c7b0af703c8a70d40ec83d259d2684"
+      NEXT_PUBLIC_SITE_URL: https://example.com
+      NEXT_PUBLIC_WHATSAPP_NUMBER: "905528798199"
+      NEXT_PUBLIC_CONTACT_PHONE: "+90 552 879 81 99"
+      NEXT_PUBLIC_CONTACT_EMAIL: ci@example.com
+      NEXT_PUBLIC_CONTACT_ADDRESS: "Mustafa Kemal Mahallesi 697/14 Sokak A Blok No:5, İçkapı No:14, 35390 Buca/İzmir"
+      NEXT_PUBLIC_COMPANY_NAME: "İzmir Fly Vip Transfer"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate Prisma client
+        run: npx prisma generate
+
+      - name: Apply database migrations
+        run: npx prisma migrate deploy
+
+      - name: Seed database
+        run: npx prisma db seed
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        run: npm run build

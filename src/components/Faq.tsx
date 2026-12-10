@@ -14,7 +14,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
         const isOpen = open === i;
         return (
           <div key={item.q} className="card overflow-hidden">
-            <h3>
+            <h2>
               <button
                 type="button"
                 aria-expanded={isOpen}
@@ -23,10 +23,14 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
               >
                 {item.q}
                 <ChevronDown
-                  className={cn("h-5 w-5 shrink-0 text-gold transition-transform duration-300", isOpen && "rotate-180")}
+                  className={cn(
+                    "h-5 w-5 shrink-0 text-gold transition-transform duration-300",
+                    isOpen && "rotate-180",
+                  )}
+                  aria-hidden="true"
                 />
               </button>
-            </h3>
+            </h2>
             <AnimatePresence initial={false}>
               {isOpen && (
                 <motion.div
@@ -36,7 +40,9 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
                   transition={{ duration: 0.3 }}
                   className="overflow-hidden"
                 >
-                  <p className="px-5 pb-6 leading-relaxed text-white/70 sm:px-6">{item.a}</p>
+                  <p className="px-5 pb-6 leading-relaxed text-white/70 sm:px-6">
+                    {item.a}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>

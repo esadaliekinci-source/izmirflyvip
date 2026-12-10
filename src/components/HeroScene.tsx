@@ -1,9 +1,14 @@
-import HeroCar from "./HeroCar";
+import dynamic from "next/dynamic";
+
+const HeroCar = dynamic(() => import("./HeroCar"));
 
 /** Decorative hero background: glow, skyline, a gently floating car on a moving road. Pure CSS/SVG. */
 export default function HeroScene() {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    >
       <div className="absolute inset-0 bg-[radial-gradient(1100px_560px_at_78%_8%,rgba(212,175,90,0.20),transparent_62%),radial-gradient(900px_520px_at_8%_95%,rgba(48,82,180,0.28),transparent_62%)]" />
 
       <svg
