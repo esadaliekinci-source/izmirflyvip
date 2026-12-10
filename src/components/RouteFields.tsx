@@ -1,13 +1,25 @@
 "use client";
 
 import { ArrowLeftRight, ChevronDown, MapPin, Plane } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from "react";
 import { cn } from "@/lib/cn";
 import { siteConfig } from "@/lib/config";
 import type { DestinationOption, Direction } from "@/lib/types";
 import { useI18n } from "./I18nProvider";
 
-const norm = (s: string) => s.toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ı/g, "i");
+const norm = (s: string) =>
+  s
+    .toLocaleLowerCase("tr")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/ı/g, "i");
 
 /** Searchable list of destinations (the places we have a fixed price for). */
 function DestinationPicker({
@@ -74,7 +86,10 @@ function DestinationPicker({
         {label}
       </label>
       <div className="relative">
-        <MapPin className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold" />
+        <MapPin
+          className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gold"
+          aria-hidden="true"
+        />
         <input
           id={id}
           role="combobox"
@@ -93,7 +108,10 @@ function DestinationPicker({
           onKeyDown={onKeyDown}
           className={cn("field pl-11 pr-10", error && "border-red-400/70")}
         />
-        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+        <ChevronDown
+          className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40"
+          aria-hidden="true"
+        />
       </div>
       {error && (
         <p role="alert" className="mt-1.5 text-xs text-red-300">
@@ -106,7 +124,11 @@ function DestinationPicker({
           role="listbox"
           className="absolute left-0 right-0 top-full z-50 mt-2 max-h-72 overflow-auto rounded-2xl border border-white/10 bg-navy-800/95 p-1.5 shadow-card backdrop-blur-xl"
         >
-          {shown.length === 0 && <li className="px-3 py-3 text-sm text-white/50">{dict.panel.noResults}</li>}
+          {shown.length === 0 && (
+            <li className="px-3 py-3 text-sm text-white/50">
+              {dict.panel.noResults}
+            </li>
+          )}
           {shown.map((o, i) => (
             <li
               key={o.id}
@@ -123,7 +145,10 @@ function DestinationPicker({
                 value?.id === o.id && "text-gold",
               )}
             >
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-gold/70" />
+              <MapPin
+                className="h-3.5 w-3.5 shrink-0 text-gold/70"
+                aria-hidden="true"
+              />
               {o.name}
             </li>
           ))}
@@ -138,7 +163,7 @@ function AirportField({ label }: { label: string }) {
     <div>
       <span className="label">{label}</span>
       <div className="field flex items-center gap-3 !bg-white/[0.03] text-white/85">
-        <Plane className="h-4 w-4 shrink-0 text-gold" />
+        <Plane className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
         <span className="truncate">{siteConfig.airportName}</span>
       </div>
     </div>
@@ -170,7 +195,13 @@ export default function RouteFields({
   const fromAirport = direction === "from_airport";
 
   const picker = (label: string) => (
-    <DestinationPicker label={label} value={destination} options={options} onChange={onDestination} error={error} />
+    <DestinationPicker
+      label={label}
+      value={destination}
+      options={options}
+      onChange={onDestination}
+      error={error}
+    />
   );
 
   return (
@@ -178,16 +209,26 @@ export default function RouteFields({
       <div className="mb-3 flex justify-end">
         <button
           type="button"
-          onClick={() => onDirection(fromAirport ? "to_airport" : "from_airport")}
+          onClick={() =>
+            onDirection(fromAirport ? "to_airport" : "from_airport")
+          }
           className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-white/60 transition hover:text-gold"
         >
-          <ArrowLeftRight className="h-3.5 w-3.5" />
+          <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
           {dict.panel.swap}
         </button>
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        {fromAirport ? <AirportField label={dict.panel.from} /> : picker(dict.panel.from)}
-        {fromAirport ? picker(dict.panel.to) : <AirportField label={dict.panel.to} />}
+        {fromAirport ? (
+          <AirportField label={dict.panel.from} />
+        ) : (
+          picker(dict.panel.from)
+        )}
+        {fromAirport ? (
+          picker(dict.panel.to)
+        ) : (
+          <AirportField label={dict.panel.to} />
+        )}
       </div>
     </div>
   );

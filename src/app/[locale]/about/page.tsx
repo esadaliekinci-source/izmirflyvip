@@ -1,12 +1,16 @@
 import { Clock, ShieldCheck, Sparkles } from "lucide-react";
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/PageHero";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import { getDictionary } from "@/lib/i18n";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/seo";
+import { breadcrumbNode } from "@/lib/structured-data";
 
-export async function generateMetadata({ params }: LocaleParams): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: LocaleParams): Promise<Metadata> {
   const locale = await resolveLocale(params);
   return pageMetadata(locale, "/about", getDictionary(locale).meta.about);
 }
@@ -19,11 +23,14 @@ export default async function AboutPage({ params }: LocaleParams) {
 
   return (
     <>
+      <JsonLd data={breadcrumbNode(locale, "/about", dict.about.title)} />
       <PageHero title={dict.about.title} subtitle={dict.about.subtitle} />
 
       <section className="container-x py-16 sm:py-20">
         <Reveal className="mx-auto max-w-3xl">
-          <h2 className="font-display text-3xl font-semibold">{dict.about.storyTitle}</h2>
+          <h2 className="font-display text-3xl font-semibold">
+            {dict.about.storyTitle}
+          </h2>
           <div className="mt-6 space-y-5 text-lg leading-relaxed text-white/70">
             {dict.about.story.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -41,9 +48,13 @@ export default async function AboutPage({ params }: LocaleParams) {
               return (
                 <Reveal key={value.title} delay={i * 0.08} className="h-full">
                   <div className="card h-full p-7">
-                    <Icon className="h-8 w-8 text-gold" />
-                    <h3 className="mt-5 font-display text-xl font-semibold">{value.title}</h3>
-                    <p className="mt-2 leading-relaxed text-white/60">{value.text}</p>
+                    <Icon className="h-8 w-8 text-gold" aria-hidden="true" />
+                    <h3 className="mt-5 font-display text-xl font-semibold">
+                      {value.title}
+                    </h3>
+                    <p className="mt-2 leading-relaxed text-white/60">
+                      {value.text}
+                    </p>
                   </div>
                 </Reveal>
               );

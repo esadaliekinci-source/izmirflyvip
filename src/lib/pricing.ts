@@ -1,5 +1,10 @@
 import type { Direction, QuoteVehicle } from "./types";
 import { siteConfig } from "./config";
+import {
+  formatNumber as formatNumberLocale,
+  formatPrice as formatPriceLocale,
+} from "./format";
+import type { Locale } from "./i18n/config";
 
 /**
  * Fixed route pricing: every price is a row in the database (destination x vehicle), edited in /admin.
@@ -30,11 +35,16 @@ export function evaluateVehicles(
 }
 
 /** Human-readable route labels for a direction. */
-export function routeLabels(direction: Direction, destinationName: string): { from: string; to: string } {
+export function routeLabels(
+  direction: Direction,
+  destinationName: string,
+): { from: string; to: string } {
   return direction === "from_airport"
     ? { from: siteConfig.airportName, to: destinationName }
     : { from: destinationName, to: siteConfig.airportName };
 }
 
-export const formatNumber = (n: number) => n.toLocaleString("tr-TR");
-export const formatPrice = (n: number) => `${formatNumber(n)} TL`;
+export const formatNumber = (n: number, locale: Locale = "tr") =>
+  formatNumberLocale(n, locale);
+export const formatPrice = (n: number, locale: Locale = "tr") =>
+  formatPriceLocale(n, locale);

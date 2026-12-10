@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 
 /**
@@ -30,17 +31,20 @@ export default function HeroCar() {
         ))}
 
       <motion.div
-        initial={reduce ? false : { x: "70%", opacity: 0, filter: "blur(10px)" }}
+        initial={
+          reduce ? false : { x: "70%", opacity: 0, filter: "blur(10px)" }
+        }
         animate={{ x: 0, opacity: 1, filter: "blur(0px)" }}
         transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
       >
         <div className="animate-float">
-          <img
+          <Image
             src="/vehicles/vito-hero.jpg"
             alt="Mercedes Vito VIP"
             width={1334}
             height={750}
-            fetchPriority="high"
+            priority
+            sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 100vw"
             className="relative mx-auto block h-auto w-full rounded-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:radial-gradient(ellipse_at_center,#000_66%,transparent_100%)]"
           />
         </div>

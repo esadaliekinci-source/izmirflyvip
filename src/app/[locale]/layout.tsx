@@ -8,13 +8,19 @@ import { getRates } from "@/lib/settings";
 import { I18nProvider } from "@/components/I18nProvider";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import QuickEditHotkey from "@/components/QuickEditHotkey";
+import VercelAnalytics from "@/components/VercelAnalytics";
+import VercelSpeedInsights from "@/components/VercelSpeedInsights";
 import { siteConfig } from "@/lib/config";
 import { getDictionary } from "@/lib/i18n";
 import { LOCALES } from "@/lib/i18n/config";
 import { resolveLocale, type LocaleParams } from "@/lib/seo";
 import "../globals.css";
 
-const sans = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-sans", display: "swap" });
+const sans = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-sans",
+  display: "swap",
+});
 const display = Playfair_Display({
   subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-display",
@@ -36,11 +42,17 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export async function generateMetadata(_props: LocaleParams): Promise<Metadata> {
+export async function generateMetadata(
+  _props: LocaleParams,
+): Promise<Metadata> {
   return {
     metadataBase: new URL(siteConfig.siteUrl),
     applicationName: siteConfig.brand,
-    openGraph: { siteName: siteConfig.brand, type: "website", images: [{ url: "/og.jpg", width: 1200, height: 631 }] },
+    openGraph: {
+      siteName: siteConfig.brand,
+      type: "website",
+      images: [{ url: "/og.jpg", width: 1200, height: 631 }],
+    },
     twitter: { card: "summary_large_image", images: ["/og.jpg"] },
     title: { default: siteConfig.brand, template: `%s | ${siteConfig.brand}` },
   };
@@ -75,6 +87,8 @@ export default async function LocaleLayout({
             <WhatsAppFab label={dict.contact.whatsapp} />
             <QuickEditHotkey />
           </I18nProvider>
+          <VercelAnalytics />
+          <VercelSpeedInsights />
         </div>
       </body>
     </html>

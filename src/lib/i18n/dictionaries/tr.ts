@@ -3,29 +3,35 @@ export const tr = {
     prices: { title: "Transfer Fiyat Listesi", description: "İzmir Havalimanı ile tüm bölgeler arasındaki sabit transfer fiyatları." },
     account: { title: "Hesabım", description: "Giriş yapın veya hesap oluşturun; rezervasyonlarınızı görün ve yorum yazın." },
     home: {
-      title: "İzmir VIP Transfer | Havalimanı, Otel ve Şehirler Arası Özel Transfer",
+      title:
+        "İzmir VIP Transfer | Havalimanı, Otel ve Şehirler Arası Özel Transfer",
       description:
         "İzmir Adnan Menderes Havalimanı'ndan ve havalimanına özel VIP transfer. Sabit ve net fiyat, kolay online rezervasyon.",
     },
     transfer: {
       title: "Transfer Fiyatı Hesapla",
-      description: "Bölgenizi, tarih ve yolcu sayınızı seçin; havalimanı transfer fiyatını anında görün.",
+      description:
+        "Bölgenizi, tarih ve yolcu sayınızı seçin; havalimanı transfer fiyatını anında görün.",
     },
     vehicles: {
       title: "Transfer Araçlarımız",
-      description: "Yolcu ve bavul sayınıza uygun konforlu VIP transfer araçları: Megane, Vito ve Sprinter.",
+      description:
+        "Yolcu ve bavul sayınıza uygun konforlu VIP transfer araçları: Megane, Vito ve Sprinter.",
     },
     about: {
       title: "Hakkımızda",
-      description: "İzmir ve çevresinde güvenli, dakik ve konforlu özel transfer hizmeti.",
+      description:
+        "İzmir ve çevresinde güvenli, dakik ve konforlu özel transfer hizmeti.",
     },
     faq: {
       title: "Sık Sorulan Sorular",
-      description: "İzmir VIP transfer hizmeti, fiyatlandırma ve rezervasyon hakkında merak edilenler.",
+      description:
+        "İzmir VIP transfer hizmeti, fiyatlandırma ve rezervasyon hakkında merak edilenler.",
     },
     contact: {
       title: "İletişim",
-      description: "Transfer rezervasyonu ve sorularınız için bize telefon, e-posta veya WhatsApp ile ulaşın.",
+      description:
+        "Transfer rezervasyonu ve sorularınız için bize telefon, e-posta veya WhatsApp ile ulaşın.",
     },
     booking: {
       title: "Rezervasyon",
@@ -36,6 +42,7 @@ export const tr = {
     close: "Kapat",
     loading: "Yükleniyor…",
     skip: "İçeriğe geç",
+    retry: "Tekrar dene",
   },
   nav: {
     prices: "Fiyatlar",
@@ -55,8 +62,13 @@ export const tr = {
     badge: "Premium VIP Transfer",
     title1: "Konforlu Yolculuk,",
     title2: "Güvenli Transfer",
-    subtitle: "İzmir ve çevresinde havalimanı, otel ve şehirler arası özel VIP transfer.",
-    trust: ["Net ve şeffaf fiyat", "Profesyonel şoförler", "Kolay online rezervasyon"],
+    subtitle:
+      "İzmir ve çevresinde havalimanı, otel ve şehirler arası özel VIP transfer.",
+    trust: [
+      "Net ve şeffaf fiyat",
+      "Profesyonel şoförler",
+      "Kolay online rezervasyon",
+    ],
   },
   panel: {
     from: "Nereden",
@@ -77,11 +89,15 @@ export const tr = {
     past_date: "Geçmiş bir tarih veya saat seçemezsiniz.",
     too_many_passengers:
       "Online fiyat en fazla {max} yolcu için alınabilir. Daha büyük gruplar için bizimle iletişime geçin.",
-    price_unavailable: "Bu araç için bu güzergahta online fiyat bulunmuyor. Lütfen bizimle iletişime geçin.",
-    route_unavailable: "Bu güzergah şu anda kullanılamıyor. Lütfen başka bir bölge seçin.",
-    rate_limited: "Çok fazla deneme yaptınız. Lütfen biraz bekleyip tekrar deneyin.",
+    price_unavailable:
+      "Bu araç için bu güzergahta online fiyat bulunmuyor. Lütfen bizimle iletişime geçin.",
+    route_unavailable:
+      "Bu güzergah şu anda kullanılamıyor. Lütfen başka bir bölge seçin.",
+    rate_limited:
+      "Çok fazla deneme yaptınız. Lütfen biraz bekleyip tekrar deneyin.",
     generic: "Bir sorun oluştu. Lütfen tekrar deneyin.",
-    quote_expired: "Fiyat teklifinin süresi doldu. Lütfen fiyatı yeniden hesaplayın.",
+    quote_expired:
+      "Fiyat teklifinin süresi doldu. Lütfen fiyatı yeniden hesaplayın.",
     nameInvalid: "Lütfen adınızı ve soyadınızı yazın.",
     phoneInvalid: "Geçerli bir telefon numarası yazın.",
     emailInvalid: "Geçerli bir e-posta adresi yazın.",
@@ -115,6 +131,11 @@ export const tr = {
     proceed: "Rezervasyona Devam Et",
     priceNote: "Bu güzergah için sabit fiyattır.",
     notListed: "Bölgeniz listede yok mu? WhatsApp'tan fiyat sorun.",
+    askPriceMessage:
+      "Merhaba, {route} transferi için {vehicle} fiyatı almak istiyorum.",
+    askPriceMessageNoVehicle:
+      "Merhaba, listede olmayan bir bölgeye transfer fiyatı almak istiyorum.",
+    whatsappGreeting: "Merhaba",
   },
   vehicle: {
     passengers: "Yolcu",
@@ -138,11 +159,13 @@ export const tr = {
     flight: "Uçuş numarası",
     optional: "(opsiyonel)",
     note: "Not",
-    notePlaceholder: "Çocuk koltuğu, bekleme gibi isteklerinizi yazabilirsiniz.",
+    notePlaceholder:
+      "Çocuk koltuğu, bekleme gibi isteklerinizi yazabilirsiniz.",
     complete: "Rezervasyonu Tamamla",
     sending: "Gönderiliyor…",
     missingTitle: "Önce fiyatı hesaplayın",
-    missingText: "Rezervasyon için önce güzergahınızı ve aracınızı seçmeniz gerekiyor.",
+    missingText:
+      "Rezervasyon için önce güzergahınızı ve aracınızı seçmeniz gerekiyor.",
     startOver: "Transfer Hesapla",
     successTitle: "Talebiniz alındı",
     successText:
@@ -154,25 +177,37 @@ export const tr = {
     openWhatsappWeb: "WhatsApp Web'de aç",
     copyMessage: "Mesajı kopyala",
     copied: "Kopyalandı ✓",
-    whatsappHelp: "WhatsApp masaüstü uygulaması \"sohbet başlatılıyor\" ekranında kalırsa, WhatsApp Web'de açın veya mesajı kopyalayıp +90 552 879 81 99 numarasına kendiniz yapıştırın.",
+    whatsappHelp:
+      'WhatsApp masaüstü uygulaması "sohbet başlatılıyor" ekranında kalırsa, WhatsApp Web\'de açın veya mesajı kopyalayıp {phone} numarasına kendiniz yapıştırın.',
     newTransfer: "Yeni Transfer",
     privacy: "Bilgileriniz yalnızca rezervasyonunuzu işlemek için kullanılır.",
     changeRoute: "Güzergahı değiştir",
   },
   home: {
     routesTitle: "Popüler Güzergahlar",
-    routesSubtitle: "En çok tercih edilen transfer rotaları. Birini seçin, fiyatı hemen görün.",
+    routesSubtitle:
+      "En çok tercih edilen transfer rotaları. Birini seçin, fiyatı hemen görün.",
     routesCta: "Fiyatı gör",
     vehiclesTitle: "Araçlarımız",
-    vehiclesSubtitle: "Yolcu ve bavul sayınıza uygun, konforlu ve bakımlı araçlar.",
+    vehiclesSubtitle:
+      "Yolcu ve bavul sayınıza uygun, konforlu ve bakımlı araçlar.",
     vehiclesAll: "Tüm araçları gör",
     howTitle: "Nasıl Çalışır?",
     howSubtitle: "Dört kolay adımda rezervasyonunuz hazır.",
     steps: [
-      { title: "Güzergahını seç", text: "Havalimanı ile gideceğiniz veya geldiğiniz bölgeyi seçin." },
+      {
+        title: "Güzergahını seç",
+        text: "Havalimanı ile gideceğiniz veya geldiğiniz bölgeyi seçin.",
+      },
       { title: "Aracını seç", text: "Yolcu sayınıza uygun aracı belirleyin." },
-      { title: "Fiyatını gör", text: "Güzergaha özel sabit ve net fiyatı görün." },
-      { title: "Rezervasyonunu yap", text: "Bilgilerinizi girin, talebiniz WhatsApp ile bize ulaşsın." },
+      {
+        title: "Fiyatını gör",
+        text: "Güzergaha özel sabit ve net fiyatı görün.",
+      },
+      {
+        title: "Rezervasyonunu yap",
+        text: "Bilgilerinizi girin, talebiniz WhatsApp ile bize ulaşsın.",
+      },
     ],
     mapEyebrow: "Şeffaf fiyat",
     fixedBadge: "Sabit Fiyat",
@@ -181,18 +216,38 @@ export const tr = {
       "Her bölge için fiyat önceden belirlidir. Toplam tutarı rezervasyondan önce net olarak görürsünüz.",
     whyTitle: "Neden biz?",
     why: [
-      { title: "Sabit fiyat", text: "Her güzergah için önceden belirlenmiş, şeffaf ve net fiyat." },
-      { title: "Kolay rezervasyon", text: "Birkaç adımda, telefonunuzdan bile kolayca rezervasyon." },
-      { title: "Konforlu araçlar", text: "Yolcu ve bavul sayınıza uygun, rahat araç seçenekleri." },
+      {
+        title: "Sabit fiyat",
+        text: "Her güzergah için önceden belirlenmiş, şeffaf ve net fiyat.",
+      },
+      {
+        title: "Kolay rezervasyon",
+        text: "Birkaç adımda, telefonunuzdan bile kolayca rezervasyon.",
+      },
+      {
+        title: "Konforlu araçlar",
+        text: "Yolcu ve bavul sayınıza uygun, rahat araç seçenekleri.",
+      },
     ],
     ctaTitle: "Yolculuğunuzu planlayın",
     ctaText: "Fiyatı hesaplamak yalnızca bir dakikanızı alır.",
     ctaButton: "Fiyatı Hesapla",
-    jsonLdDescription: "İzmir ve çevresinde havalimanı, otel ve şehirler arası özel VIP transfer hizmeti.",
+    jsonLdDescription:
+      "İzmir ve çevresinde havalimanı, otel ve şehirler arası özel VIP transfer hizmeti.",
+  },
+  googleReviews: {
+    eyebrow: "Google yorumları",
+    title: "Misafirlerimiz ne diyor?",
+    subtitle: "Google üzerinden gelen gerçek misafir yorumları.",
+    ratingLabel: "Google puanı",
+    basedOn: "{count} Google yorumuna göre",
+    starsAria: "5 üzerinden {rating} yıldız",
+    readAll: "Google'da tüm yorumları gör",
   },
   vehiclesPage: {
     title: "Transfer Araçlarımız",
-    subtitle: "Her araç şoförlü olarak hizmet verir. Fiyat, güzergaha göre hesaplanır.",
+    subtitle:
+      "Her araç şoförlü olarak hizmet verir. Fiyat, güzergaha göre hesaplanır.",
     note: "Kapasiteler azami yolcu ve bavul sayısını gösterir.",
     cta: "Bu araçla fiyat hesapla",
   },
@@ -206,9 +261,18 @@ export const tr = {
     ],
     valuesTitle: "Değerlerimiz",
     values: [
-      { title: "Güvenlik", text: "Yolcularımızın güvenliği her şeyin önünde gelir." },
-      { title: "Dakiklik", text: "Zamanınıza saygı duyar, planınıza uygun hareket ederiz." },
-      { title: "Konfor", text: "Bakımlı araçlar ve profesyonel şoförlerle rahat bir yolculuk." },
+      {
+        title: "Güvenlik",
+        text: "Yolcularımızın güvenliği her şeyin önünde gelir.",
+      },
+      {
+        title: "Dakiklik",
+        text: "Zamanınıza saygı duyar, planınıza uygun hareket ederiz.",
+      },
+      {
+        title: "Konfor",
+        text: "Bakımlı araçlar ve profesyonel şoförlerle rahat bir yolculuk.",
+      },
     ],
   },
   faq: {
@@ -256,6 +320,8 @@ export const tr = {
     formMessage: "Mesajınız",
     formSend: "WhatsApp ile Gönder",
     formHint: "Mesajınız WhatsApp'ta hazır olarak açılır.",
+    formNameError: "Lütfen adınızı yazın.",
+    formMessageError: "Lütfen mesajınızı yazın.",
   },
   prices: {
     title: "Fiyat Listesi",
@@ -330,7 +396,12 @@ export const tr = {
     contactTitle: "İletişim",
     languages: "Dil",
     rights: "Tüm hakları saklıdır.",
-    legalLinks: { kvkk: "KVKK Aydınlatma Metni", privacy: "Gizlilik Politikası", cookies: "Çerez Politikası", terms: "Kullanım ve Rezervasyon Şartları" },
+    legalLinks: {
+      kvkk: "KVKK Aydınlatma Metni",
+      privacy: "Gizlilik Politikası",
+      cookies: "Çerez Politikası",
+      terms: "Kullanım ve Rezervasyon Şartları",
+    },
     legalUpdated: "Son güncelleme",
     legalNote: "",
     consentPre: "Rezervasyon göndererek",
