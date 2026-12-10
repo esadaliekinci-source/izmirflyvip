@@ -19,7 +19,7 @@ export function DateField({
 }: TextFieldProps & { min?: string }) {
   const id = useId();
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="label">
         {label}
       </label>
@@ -35,7 +35,7 @@ export function DateField({
           min={min}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="field pl-11"
+          className="field min-w-0 pl-10 pr-2 sm:pl-11 sm:pr-4"
         />
       </div>
     </div>
@@ -45,7 +45,7 @@ export function DateField({
 export function TimeField({ label, value, onChange }: TextFieldProps) {
   const id = useId();
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="label">
         {label}
       </label>
@@ -60,7 +60,7 @@ export function TimeField({ label, value, onChange }: TextFieldProps) {
           required
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="field pl-11"
+          className="field min-w-0 pl-10 pr-2 sm:pl-11 sm:pr-4"
         />
       </div>
     </div>
@@ -86,7 +86,7 @@ export function PassengerStepper({
     "flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-gold hover:text-ink active:scale-95 disabled:opacity-40";
 
   return (
-    <div>
+    <div className="min-w-0">
       <label htmlFor={id} className="label">
         {label}
       </label>

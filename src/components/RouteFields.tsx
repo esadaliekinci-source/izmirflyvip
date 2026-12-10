@@ -41,6 +41,12 @@ function DestinationPicker({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const wrapRef = useRef<HTMLDivElement>(null);
+  // Phones/tablets: tapping the field must not pop the keyboard up (it made scrolling past the form impossible).
+  // The list opens instead, with its own search box the visitor can tap on purpose.
+  const [touch, setTouch] = useState(false);
+  useEffect(() => {
+    setTouch(window.matchMedia("(pointer: coarse)").matches);
+  }, []);
 
   const shown = useMemo(() => {
     const q = norm(query.trim());
@@ -51,11 +57,11 @@ function DestinationPicker({
 
   useEffect(() => {
     if (!open) return;
-    const onDown = (e: MouseEvent) => {
+    const onDown = (e: PointerEvent) => {
       if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
     };
-    document.addEventListener("mousedown", onDown);
-    return () => document.removeEventListener("mousedown", onDown);
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
   function pick(o: DestinationOption) {
@@ -97,10 +103,12 @@ function DestinationPicker({
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
           autoComplete="off"
-          value={open ? query : (value?.name ?? "")}
+          value={open && !touch ? query : (value?.name ?? "")}
           placeholder={dict.panel.destinationPlaceholder}
-          onFocus={() => setOpen(true)}
-          onClick={() => setOpen(true)}
+          readOnly={touch}
+          inputMode={touch ? "none" : undefined}
+          onFocus={() => !touch && setOpen(true)}
+          onClick={() => setOpen((o) => (touch ? !o : true))}
           onChange={(e) => {
             setQuery(e.target.value);
             setOpen(true);
@@ -122,8 +130,21 @@ function DestinationPicker({
         <ul
           id={`${id}-list`}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-72 overflow-auto rounded-2xl border border-white/10 bg-navy-800/95 p-1.5 shadow-card backdrop-blur-xl"
+          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[min(18rem,50svh)] overflow-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-800/95 p-1.5 shadow-card backdrop-blur-xl"
         >
+          {touch && (
+            <li className="sticky top-0 z-10 -mx-1.5 -mt-1.5 mb-1 bg-navy-800 p-2">
+              <input
+                type="search"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder={dict.panel.destinationPlaceholder}
+                aria-label={dict.panel.destinationPlaceholder}
+                autoComplete="off"
+                className="field !py-2.5"
+              />
+            </li>
+          )}
           {shown.length === 0 && (
             <li className="px-3 py-3 text-sm text-white/50">
               {dict.panel.noResults}
@@ -206,7 +227,7 @@ export default function RouteFields({
 
   return (
     <div className={className}>
-      <div className="mb-3 flex justify-end">
+      <div className="mb-2 flex justify-end sm:mb-3">
         <button
           type="button"
           onClick={() =>
@@ -218,7 +239,7 @@ export default function RouteFields({
           {dict.panel.swap}
         </button>
       </div>
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-3 sm:gap-4 md:grid-cols-2 [&>*]:min-w-0">
         {fromAirport ? (
           <AirportField label={dict.panel.from} />
         ) : (
