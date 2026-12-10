@@ -32,7 +32,7 @@ export default function RouteIllustration({
             <path d="M32 0H0V32" fill="none" stroke="rgba(255,255,255,0.05)" />
           </pattern>
         </defs>
-        <rect width="640" height="320" rx="28" fill="#0B1226" />
+        <rect width="640" height="320" rx="28" fill="#101010" />
         <rect width="640" height="320" rx="28" fill="url(#route-grid)" />
 
         <path d={ROUTE} stroke="#000" strokeOpacity="0.4" strokeWidth="11" fill="none" strokeLinecap="round" />
@@ -50,9 +50,9 @@ export default function RouteIllustration({
 
         <g>
           <circle cx="96" cy="246" r="15" fill="#F0DCA0" />
-          <circle cx="96" cy="246" r="6" fill="#060A14" />
+          <circle cx="96" cy="246" r="6" fill="#070707" />
           <circle cx="548" cy="92" r="15" fill="#D4AF5A" />
-          <circle cx="548" cy="92" r="6" fill="#060A14" />
+          <circle cx="548" cy="92" r="6" fill="#070707" />
         </g>
 
         {!reduce && (
