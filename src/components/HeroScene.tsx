@@ -4,7 +4,7 @@ import HeroCar from "./HeroCar";
 export default function HeroScene() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-      <div className="absolute inset-0 bg-[radial-gradient(1100px_560px_at_78%_8%,rgba(212,175,90,0.20),transparent_62%),radial-gradient(900px_520px_at_8%_95%,rgba(48,82,180,0.28),transparent_62%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(1100px_560px_at_78%_8%,rgba(212,175,90,0.20),transparent_62%),radial-gradient(900px_520px_at_8%_95%,rgba(150,150,160,0.10),transparent_62%)]" />
 
       <svg
         className="absolute inset-x-0 bottom-40 w-full opacity-[0.18]"
