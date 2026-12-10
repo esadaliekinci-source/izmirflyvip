@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
-import LuxBackground from "@/components/LuxBackground";
+import SiteBackground from "@/components/SiteBackground";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import { getRates } from "@/lib/settings";
 import { I18nProvider } from "@/components/I18nProvider";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import QuickEditHotkey from "@/components/QuickEditHotkey";
+import VercelAnalytics from "@/components/VercelAnalytics";
+import VercelSpeedInsights from "@/components/VercelSpeedInsights";
 import { siteConfig } from "@/lib/config";
 import { getDictionary } from "@/lib/i18n";
 import { LOCALES } from "@/lib/i18n/config";
 import { resolveLocale, type LocaleParams } from "@/lib/seo";
 import "../globals.css";
 
-const sans = Inter({ subsets: ["latin", "latin-ext", "cyrillic"], variable: "--font-sans", display: "swap" });
+const sans = Inter({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-sans",
+  display: "swap",
+});
 const display = Playfair_Display({
   subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-display",
@@ -27,20 +32,23 @@ export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
 
-// Static pages refresh every 5 minutes (and instantly when the owner saves rates) so converted prices stay current.
-export const revalidate = 300;
-
 export const viewport: Viewport = {
   themeColor: "#060A14",
   width: "device-width",
   initialScale: 1,
 };
 
-export async function generateMetadata(_props: LocaleParams): Promise<Metadata> {
+export async function generateMetadata(
+  _props: LocaleParams,
+): Promise<Metadata> {
   return {
     metadataBase: new URL(siteConfig.siteUrl),
     applicationName: siteConfig.brand,
-    openGraph: { siteName: siteConfig.brand, type: "website", images: [{ url: "/og.jpg", width: 1200, height: 631 }] },
+    openGraph: {
+      siteName: siteConfig.brand,
+      type: "website",
+      images: [{ url: "/og.jpg", width: 1200, height: 631 }],
+    },
     twitter: { card: "summary_large_image", images: ["/og.jpg"] },
     title: { default: siteConfig.brand, template: `%s | ${siteConfig.brand}` },
   };
@@ -55,7 +63,6 @@ export default async function LocaleLayout({
 }) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
-  const rates = await getRates();
 
   return (
     <html lang={locale} className={`${sans.variable} ${display.variable}`}>
@@ -66,15 +73,17 @@ export default async function LocaleLayout({
         >
           {dict.common.skip}
         </a>
-        <LuxBackground />
+        <SiteBackground />
         <div className="relative z-10">
-          <I18nProvider locale={locale} dict={dict} rates={rates}>
+          <I18nProvider locale={locale} dict={dict}>
             <Header />
             <main id="main">{children}</main>
             <Footer locale={locale} dict={dict} />
             <WhatsAppFab label={dict.contact.whatsapp} />
             <QuickEditHotkey />
           </I18nProvider>
+          <VercelAnalytics />
+          <VercelSpeedInsights />
         </div>
       </body>
     </html>

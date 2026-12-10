@@ -2,14 +2,17 @@
   "name": "izmirflyviptransfer",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "predev": "prisma migrate deploy && prisma db seed",
     "dev": "next dev",
     "build": "prisma generate && next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/pricing.test.ts",
+    "lint": "eslint .",
+    "test": "tsx --test tests/*.test.ts",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",

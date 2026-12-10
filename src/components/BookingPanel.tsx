@@ -26,12 +26,17 @@ export default function BookingPanel({
   const router = useRouter();
 
   const [direction, setDirection] = useState<Direction>("from_airport");
-  const [destination, setDestination] = useState<DestinationOption | null>(null);
+  const [destination, setDestination] = useState<DestinationOption | null>(
+    null,
+  );
   const [date, setDate] = useState("");
   const [minDate, setMinDate] = useState("");
   const [time, setTime] = useState("12:00");
   const [passengers, setPassengers] = useState(2);
-  const [error, setError] = useState<{ field: "route" | "form"; message: string } | null>(null);
+  const [error, setError] = useState<{
+    field: "route" | "form";
+    message: string;
+  } | null>(null);
   const [pending, setPending] = useState(false);
 
   // Dates depend on the visitor's clock, so they are set after hydration.
@@ -43,15 +48,33 @@ export default function BookingPanel({
 
   function submit(e: FormEvent) {
     e.preventDefault();
-    if (!destination) return setError({ field: "route", message: dict.errors.destinationRequired });
-    if (!date || !time) return setError({ field: "form", message: dict.errors.dateRequired });
-    if (isPast(date, time)) return setError({ field: "form", message: dict.errors.past_date });
+    if (!destination)
+      return setError({
+        field: "route",
+        message: dict.errors.destinationRequired,
+      });
+    if (!date || !time)
+      return setError({ field: "form", message: dict.errors.dateRequired });
+    if (isPast(date, time))
+      return setError({ field: "form", message: dict.errors.past_date });
     if (passengers > maxPassengers) {
-      return setError({ field: "form", message: fmt(dict.errors.too_many_passengers, { max: maxPassengers }) });
+      return setError({
+        field: "form",
+        message: fmt(dict.errors.too_many_passengers, { max: maxPassengers }),
+      });
     }
     setError(null);
     setPending(true);
-    saveDraft({ direction, destination, date, time, passengers, quote: null, vehicleId: null, autoQuote: true });
+    saveDraft({
+      direction,
+      destination,
+      date,
+      time,
+      passengers,
+      quote: null,
+      vehicleId: null,
+      autoQuote: true,
+    });
     router.push(localePath(locale, "/transfer"));
   }
 
@@ -74,7 +97,12 @@ export default function BookingPanel({
       />
 
       <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
-        <DateField label={dict.panel.date} value={date} min={minDate} onChange={setDate} />
+        <DateField
+          label={dict.panel.date}
+          value={date}
+          min={minDate}
+          onChange={setDate}
+        />
         <TimeField label={dict.panel.time} value={time} onChange={setTime} />
         <div className="col-span-2 lg:col-span-1">
           <PassengerStepper
@@ -89,14 +117,19 @@ export default function BookingPanel({
           disabled={pending}
           className="btn-gold col-span-2 w-full lg:col-span-1 lg:h-[50px] lg:w-auto lg:px-8"
         >
-          {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+          {pending ? (
+            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+          ) : null}
           {dict.panel.calculate}
-          {!pending && <ArrowRight className="h-4 w-4" />}
+          {!pending && <ArrowRight className="h-4 w-4" aria-hidden="true" />}
         </button>
       </div>
 
       {error?.field === "form" && (
-        <p role="alert" className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200">
+        <p
+          role="alert"
+          className="mt-4 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200"
+        >
           {error.message}
         </p>
       )}

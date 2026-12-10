@@ -7,7 +7,6 @@
 }
 
 html {
-  font-size: 17px; /* slightly larger than the 16px default: all rem-based text and spacing scale up ~6% */
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
@@ -17,24 +16,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-p {
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
-}
-
 h1,
 h2,
 h3,
 .eyebrow {
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7);
-}
-
-/* Headings are gold by default; any text-* class on the element still wins. */
-@layer base {
-  h1,
-  h2,
-  h3 {
-    color: #f0dca0;
-  }
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
 }
 
 ::selection {
@@ -52,7 +38,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .glass {
-    @apply border border-white/10 bg-ink/65 backdrop-blur-md;
+    @apply border border-white/10 bg-ink/45 backdrop-blur-md;
   }
   .card {
     @apply glass rounded-3xl shadow-card;
@@ -67,7 +53,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply btn border border-white/15 text-white hover:bg-white/10;
   }
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/35 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
   }
   .label {
     @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-white/55;
@@ -89,9 +75,34 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .road-lines {
-  background-image: linear-gradient(90deg, rgba(240, 220, 160, 0.7) 50%, transparent 50%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(240, 220, 160, 0.7) 50%,
+    transparent 50%
+  );
   background-size: 60px 3px;
   background-repeat: repeat-x;
+}
+
+/* Page transition (replaces the Framer Motion wrapper in template.tsx).
+   Matches the shared EASE token: cubic-bezier(0.22, 1, 0.36, 1). */
+.page-transition {
+  animation: page-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -105,37 +116,25 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   }
 }
 
-/* Site-wide backdrop: photos cross-fade slowly, gold stars twinkle. */
-.lux-slide {
-  opacity: 0;
-  will-change: opacity, transform;
-  animation: lux-fade var(--cycle, 72s) linear var(--delay, 0s) infinite, lux-zoom var(--zoom, 27s) ease-in-out var(--delay, 0s) infinite alternate;
+/* Site-wide backdrop: small photo islands drift gently. */
+.island {
+  background-repeat: no-repeat;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  animation: island-float var(--dur, 12s) ease-in-out var(--delay, 0s) infinite
+    alternate;
 }
-.lux-slide:first-of-type {
-  opacity: 1;
-}
-@keyframes lux-fade {
-  0% { opacity: 0; }
-  3% { opacity: 1; }
-  13% { opacity: 1; }
-  16.5% { opacity: 0; }
-  100% { opacity: 0; }
-}
-@keyframes lux-zoom {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.12); }
-}
-.lux-star {
-  opacity: 0.2;
-  box-shadow: 0 0 6px rgba(240, 220, 160, 0.9);
-  animation: lux-twinkle var(--dur, 5s) ease-in-out var(--delay, 0s) infinite;
-}
-@keyframes lux-twinkle {
-  0%, 100% { opacity: 0.15; transform: scale(0.8); }
-  50% { opacity: 0.95; transform: scale(1.25); }
+@keyframes island-float {
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+  }
+  to {
+    transform: translate3d(6px, -16px, 0) rotate(calc(var(--rot, 0deg) * -1));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lux-slide { animation: none !important; }
-  .lux-slide:not(:first-of-type) { display: none; }
-  .lux-star { animation: none !important; opacity: 0.5; }
+  .island {
+    animation: none !important;
+  }
 }

@@ -5,8 +5,6 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Slightly cool off-white: body text stays easy on the eyes; gold is kept for headings and accents.
-        white: "#F3F5FA",
         ink: "#060A14",
         navy: { DEFAULT: "#0B1226", 800: "#101A33", 700: "#17233F" },
         gold: { DEFAULT: "#D4AF5A", light: "#F0DCA0", dark: "#A77F2E" },
