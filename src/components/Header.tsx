@@ -45,7 +45,7 @@ export default function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-xl"
           : "bg-transparent",
       )}
     >

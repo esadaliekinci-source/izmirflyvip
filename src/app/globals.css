@@ -60,7 +60,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply border border-white/10 bg-ink/80 sm:bg-ink/65 sm:backdrop-blur-md; /* no blur on phones: smoother scrolling on Android */
   }
   .card {
-    @apply glass rounded-3xl shadow-card;
+    @apply glass rounded-3xl sm:shadow-card; /* big soft shadows are costly to paint on phones */
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold transition duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
@@ -181,5 +181,26 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   input[type="date"]::-webkit-calendar-picker-indicator,
   input[type="time"]::-webkit-calendar-picker-indicator {
     display: none;
+  }
+}
+
+/* Scroll reveal (see Reveal.tsx): compositor-driven transform transition. */
+.rv {
+  transform: translate3d(0, var(--rv-y, 24px), 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0s);
+}
+.rv.rv-in {
+  transform: none;
+}
+@media (max-width: 639px) {
+  .rv {
+    --rv-y: 16px;
+    transition-duration: 0.45s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    transform: none;
+    transition: none;
   }
 }

@@ -2,6 +2,8 @@ import type { Config } from "tailwindcss";
 
 export default {
   content: ["./src/**/*.{ts,tsx}"],
+  // hover effects only on devices that really hover: on phones they stuck after a tap and re-ran on every touch
+  future: { hoverOnlyWhenSupported: true },
   theme: {
     extend: {
       colors: {

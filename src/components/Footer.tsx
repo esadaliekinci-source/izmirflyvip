@@ -28,7 +28,7 @@ export default function Footer({
   ];
 
   return (
-    <footer className="border-t border-white/10 bg-navy/85 backdrop-blur-xl">
+    <footer className="border-t border-white/10 bg-navy/95 sm:bg-navy/85 sm:backdrop-blur-xl">
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
