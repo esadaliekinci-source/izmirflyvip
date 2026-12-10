@@ -28,7 +28,7 @@ export default async function TransferPage({ params }: LocaleParams) {
     : 13;
 
   return (
-    <section className="relative isolate min-h-screen bg-gradient-to-b from-navy/30 to-ink/35 pb-24 pt-28 sm:pt-36">
+    <section className="relative isolate min-h-screen pb-24 pt-28 sm:pt-36">
       <JsonLd
         data={breadcrumbNode(locale, "/transfer", dict.meta.transfer.title)}
       />

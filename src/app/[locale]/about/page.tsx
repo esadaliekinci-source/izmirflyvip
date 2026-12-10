@@ -39,7 +39,7 @@ export default async function AboutPage({ params }: LocaleParams) {
         </Reveal>
       </section>
 
-      <section className="bg-navy/25 py-16 sm:py-20">
+      <section className="py-16 sm:py-20">
         <div className="container-x">
           <SectionHeader title={dict.about.valuesTitle} />
           <div className="mt-12 grid gap-6 md:grid-cols-3">

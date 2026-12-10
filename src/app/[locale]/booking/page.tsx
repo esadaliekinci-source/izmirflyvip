@@ -17,7 +17,7 @@ export default async function BookingPage({ params }: LocaleParams) {
   const locale = await resolveLocale(params);
   const dict = getDictionary(locale);
   return (
-    <section className="relative isolate min-h-screen bg-gradient-to-b from-navy/30 to-ink/35 pb-24 pt-28 sm:pt-36">
+    <section className="relative isolate min-h-screen pb-24 pt-28 sm:pt-36">
       <ReservationBackdrop />
       <div
         aria-hidden="true"

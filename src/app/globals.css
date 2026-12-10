@@ -5,7 +5,7 @@
 :root {
   color-scheme: dark;
   /* Plain page colour (no photos). Change this one value to try another colour, e.g. #0A0A0A black, #10201C deep green, #1A1020 plum. */
-  --page-bg: #070707;
+  --page-bg: #090909;
 }
 
 html {

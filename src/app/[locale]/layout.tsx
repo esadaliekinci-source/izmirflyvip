@@ -37,7 +37,7 @@ export function generateStaticParams() {
 export const revalidate = 300;
 
 export const viewport: Viewport = {
-  themeColor: "#070707",
+  themeColor: "#090909",
   width: "device-width",
   initialScale: 1,
 };

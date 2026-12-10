@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Private VIP transfers to and from Izmir Adnan Menderes Airport. Fixed, clear prices and easy online booking.",
     start_url: "/",
     display: "standalone",
-    background_color: "#070707",
-    theme_color: "#070707",
+    background_color: "#090909",
+    theme_color: "#090909",
     icons: [
       {
         src: "/icon.png",

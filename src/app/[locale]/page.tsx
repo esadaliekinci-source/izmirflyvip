@@ -69,7 +69,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <JsonLd data={homeGraph(locale, dict)} />
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-navy/30 via-transparent to-ink/30 pb-44 pt-28 sm:pt-40 lg:pb-56">
+      <section className="relative isolate overflow-hidden pb-44 pt-28 sm:pt-40 lg:pb-56">
         <HeroScene />
         <div className="container-x relative">
           <Reveal>
@@ -126,7 +126,7 @@ export default async function HomePage({ params }: LocaleParams) {
 
       {/* VEHICLES */}
       {vehicles.length > 0 && (
-        <section className="bg-navy/25 py-14 sm:py-24">
+        <section className="py-14 sm:py-24">
           <div className="container-x">
             <SectionHeader
               title={dict.home.vehiclesTitle}
@@ -184,7 +184,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* MAP TEASER */}
-      <section className="bg-navy/25 py-14 sm:py-24">
+      <section className="py-14 sm:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow mb-3">{dict.home.mapEyebrow}</p>
@@ -236,7 +236,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* GOOGLE REVIEWS */}
-      <section className="bg-navy/25 py-14 sm:py-24">
+      <section className="py-14 sm:py-24">
         <div className="container-x">
           <SectionHeader
             eyebrow={dict.googleReviews.eyebrow}
