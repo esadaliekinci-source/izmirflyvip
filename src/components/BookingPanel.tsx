@@ -85,7 +85,7 @@ export default function BookingPanel({
       initial={{ y: 24 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6, delay: 0.15, ease: EASE }}
-      className="card relative p-5 sm:p-7"
+      className="card relative p-4 sm:p-7"
     >
       <RouteFields
         direction={direction}
@@ -96,7 +96,7 @@ export default function BookingPanel({
         error={error?.field === "route" ? error.message : null}
       />
 
-      <div className="mt-4 grid grid-cols-2 gap-4 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
+      <div className="mt-3 grid grid-cols-2 gap-3 sm:mt-4 sm:gap-4 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end [&>*]:min-w-0">
         <DateField
           label={dict.panel.date}
           value={date}

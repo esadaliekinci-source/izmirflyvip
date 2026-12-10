@@ -4,16 +4,21 @@
 
 :root {
   color-scheme: dark;
+  /* Plain page colour (no photos). Change this one value to try another colour, e.g. #0A0A0A black, #10201C deep green, #1A1020 plum. */
+  --page-bg: #0D1730;
 }
 
 html {
+  overflow-x: clip;
   font-size: 17px; /* slightly larger than the 16px default: all rem-based text and spacing scale up ~6% */
   scroll-behavior: smooth;
   -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  @apply bg-ink font-sans text-white antialiased;
+  @apply font-sans text-white antialiased;
+  background-color: var(--page-bg);
+  overflow-x: clip; /* never scroll sideways on phones */
   text-rendering: optimizeLegibility;
 }
 
@@ -52,10 +57,10 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .glass {
-    @apply border border-white/10 bg-ink/65 backdrop-blur-md;
+    @apply border border-white/10 bg-ink/80 sm:bg-ink/65 sm:backdrop-blur-md; /* no blur on phones: smoother scrolling on Android */
   }
   .card {
-    @apply glass rounded-3xl shadow-card;
+    @apply glass rounded-3xl sm:shadow-card; /* big soft shadows are costly to paint on phones */
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-3.5 text-sm font-semibold transition duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
@@ -67,7 +72,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply btn border border-white/15 text-white hover:bg-white/10;
   }
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-[16px] text-white sm:py-3.5 sm:text-[15px] outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
   }
   .label {
     @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-white/55;
@@ -163,4 +168,39 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   .lux-slide { animation: none !important; }
   .lux-slide:not(:first-of-type) { display: none; }
   .lux-star { animation: none !important; opacity: 0.5; }
+}
+
+/* Phones: date/time boxes were clipped ("12:0(") by the picker arrow; the whole box still opens the picker on tap. */
+@media (max-width: 639px) {
+  input[type="date"],
+  input[type="time"] {
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    display: none;
+  }
+}
+
+/* Scroll reveal (see Reveal.tsx): compositor-driven transform transition. */
+.rv {
+  transform: translate3d(0, var(--rv-y, 24px), 0);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-delay, 0s);
+}
+.rv.rv-in {
+  transform: none;
+}
+@media (max-width: 639px) {
+  .rv {
+    --rv-y: 16px;
+    transition-duration: 0.45s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rv {
+    transform: none;
+    transition: none;
+  }
 }

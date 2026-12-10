@@ -42,7 +42,43 @@ export default function PriceTable({
         className="field max-w-sm"
       />
 
-      <div className="card mt-6 overflow-x-auto">
+      {/* Phones: one card per route (a 640px wide table forces sideways scrolling) */}
+      <ul className="mt-6 space-y-3 md:hidden">
+        {shown.map((r) => (
+          <li key={r.id} className="card p-4">
+            <button type="button" onClick={() => open(r)} className="flex w-full items-center justify-between gap-3 text-left">
+              <span className="font-display text-lg font-semibold">{r.name}</span>
+              <ArrowRight className="h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
+            </button>
+            <dl className="mt-3 space-y-2 border-t border-white/10 pt-3 text-sm">
+              {vehicles.map((v) => {
+                const price = r.prices[v.id];
+                const approx = price ? approxAmounts(price, rates, locale, currency) : [];
+                return (
+                  <div key={v.id} className="flex items-baseline justify-between gap-3">
+                    <dt className="text-white/70">
+                      {v.name} <span className="text-xs text-white/40">≤ {v.capacity}</span>
+                    </dt>
+                    <dd className="text-right">
+                      {price ? (
+                        <>
+                          <span className="font-display text-lg font-semibold text-gold">{formatNumber(price)} TL</span>
+                          {approx.length > 0 && <span className="block text-xs text-white/50">≈ {approx.join(" · ")}</span>}
+                        </>
+                      ) : (
+                        <span className="text-white/50">{dict.prices.ask}</span>
+                      )}
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </li>
+        ))}
+        {shown.length === 0 && <li className="card p-6 text-center text-white/50">{dict.prices.empty}</li>}
+      </ul>
+
+      <div className="card mt-6 hidden overflow-x-auto md:block">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="text-xs uppercase tracking-wider text-white/50">

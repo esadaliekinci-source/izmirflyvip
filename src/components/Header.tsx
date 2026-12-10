@@ -45,7 +45,7 @@ export default function Header() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         scrolled || open
-          ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl"
+          ? "border-b border-white/10 bg-ink/95 lg:bg-ink/80 lg:backdrop-blur-xl"
           : "bg-transparent",
       )}
     >
@@ -113,7 +113,7 @@ export default function Header() {
             className="overflow-hidden lg:hidden"
           >
             <nav
-              className="container-x flex flex-col gap-1 pb-6 pt-2"
+              className="container-x flex max-h-[calc(100svh-4rem)] flex-col gap-1 overflow-y-auto overscroll-contain pb-6 pt-2"
               aria-label="Mobile"
             >
               {LINKS.map((l) => (

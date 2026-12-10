@@ -69,7 +69,7 @@ export default async function HomePage({ params }: LocaleParams) {
       <JsonLd data={homeGraph(locale, dict)} />
 
       {/* HERO */}
-      <section className="relative isolate overflow-hidden bg-gradient-to-b from-navy/30 via-transparent to-ink/30 pb-48 pt-32 sm:pt-40 lg:pb-56">
+      <section className="relative isolate overflow-hidden bg-gradient-to-b from-navy/30 via-transparent to-ink/30 pb-44 pt-28 sm:pt-40 lg:pb-56">
         <HeroScene />
         <div className="container-x relative">
           <Reveal>
@@ -114,25 +114,25 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* POPULAR ROUTES */}
-      <section className="container-x py-20 sm:py-24">
+      <section className="container-x py-14 sm:py-24">
         <SectionHeader
           title={dict.home.routesTitle}
           subtitle={dict.home.routesSubtitle}
         />
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <PopularRoutes destinations={popular} />
         </div>
       </section>
 
       {/* VEHICLES */}
       {vehicles.length > 0 && (
-        <section className="bg-navy/25 py-20 sm:py-24">
+        <section className="bg-navy/25 py-14 sm:py-24">
           <div className="container-x">
             <SectionHeader
               title={dict.home.vehiclesTitle}
               subtitle={dict.home.vehiclesSubtitle}
             />
-            <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-8 grid sm:mt-12 gap-6 md:grid-cols-2 lg:grid-cols-3">
               {vehicles.map((v, i) => (
                 <Reveal key={v.id} delay={i * 0.08} className="h-full">
                   <VehicleShowcase vehicle={v} dict={dict} locale={locale} />
@@ -153,12 +153,12 @@ export default async function HomePage({ params }: LocaleParams) {
       )}
 
       {/* HOW IT WORKS */}
-      <section className="container-x py-20 sm:py-24">
+      <section className="container-x py-14 sm:py-24">
         <SectionHeader
           title={dict.home.howTitle}
           subtitle={dict.home.howSubtitle}
         />
-        <ol className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-10 grid sm:mt-14 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {dict.home.steps.map((step, i) => {
             const Icon = STEP_ICONS[i];
             return (
@@ -184,7 +184,7 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* MAP TEASER */}
-      <section className="bg-navy/25 py-20 sm:py-24">
+      <section className="bg-navy/25 py-14 sm:py-24">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <Reveal>
             <p className="eyebrow mb-3">{dict.home.mapEyebrow}</p>
@@ -213,9 +213,9 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* WHY US */}
-      <section className="container-x py-20 sm:py-24">
+      <section className="container-x py-14 sm:py-24">
         <SectionHeader title={dict.home.whyTitle} />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-8 grid sm:mt-12 gap-6 md:grid-cols-3">
           {dict.home.why.map((item, i) => {
             const Icon = WHY_ICONS[i];
             return (
@@ -236,23 +236,23 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* GOOGLE REVIEWS */}
-      <section className="bg-navy/25 py-20 sm:py-24">
+      <section className="bg-navy/25 py-14 sm:py-24">
         <div className="container-x">
           <SectionHeader
             eyebrow={dict.googleReviews.eyebrow}
             title={dict.googleReviews.title}
             subtitle={dict.googleReviews.subtitle}
           />
-          <Reveal className="mt-12">
+          <Reveal className="mt-8 sm:mt-12">
             <GoogleReviews dict={dict} locale={locale} />
           </Reveal>
         </div>
       </section>
 
       {/* CUSTOMER REVIEWS (signed-in customers, approved by the owner) */}
-      <section className="container-x py-20 sm:py-24">
+      <section className="container-x py-14 sm:py-24">
         <SectionHeader title={dict.reviews.title} subtitle={dict.reviews.subtitle} />
-        <div className="mt-12">
+        <div className="mt-8 sm:mt-12">
           <Reviews reviews={reviews} />
         </div>
       </section>

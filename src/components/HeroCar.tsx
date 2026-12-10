@@ -32,12 +32,12 @@ export default function HeroCar() {
 
       <motion.div
         initial={
-          reduce ? false : { x: "70%", opacity: 0, filter: "blur(10px)" }
+          reduce ? false : { x: "70%", opacity: 0 }
         }
-        animate={{ x: 0, opacity: 1, filter: "blur(0px)" }}
+        animate={{ x: 0, opacity: 1 }}
         transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="animate-float">
+        <div className="lg:animate-float">
           <Image
             src="/vehicles/vito-hero.jpg"
             alt="Mercedes Vito VIP"
@@ -45,12 +45,12 @@ export default function HeroCar() {
             height={750}
             priority
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 72vw, 100vw"
-            className="relative mx-auto block h-auto w-full rounded-3xl border border-white/10 shadow-[0_30px_60px_rgba(0,0,0,0.6)] [mask-image:radial-gradient(ellipse_at_center,#000_66%,transparent_100%)]"
+            className="relative mx-auto block h-auto w-full rounded-3xl border border-white/10 lg:shadow-[0_30px_60px_rgba(0,0,0,0.6)] lg:[mask-image:radial-gradient(ellipse_at_center,#000_66%,transparent_100%)]"
           />
         </div>
       </motion.div>
 
-      <div className="absolute inset-x-[-50%] bottom-[3%] h-[3px] animate-road road-lines opacity-70 [animation-direction:reverse]" />
+      <div className="absolute inset-x-[-50%] bottom-[3%] h-[3px] road-lines opacity-70 lg:animate-road [animation-direction:reverse]" />
       <div className="absolute inset-x-[-50%] bottom-[3%] h-px translate-y-[-8px] bg-gold/20" />
     </div>
   );
