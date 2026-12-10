@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
-import LuxBackground from "@/components/LuxBackground";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getRates } from "@/lib/settings";
@@ -78,7 +77,6 @@ export default async function LocaleLayout({
         >
           {dict.common.skip}
         </a>
-        <LuxBackground />
         <div className="relative z-10">
           <I18nProvider locale={locale} dict={dict} rates={rates}>
             <Header />
