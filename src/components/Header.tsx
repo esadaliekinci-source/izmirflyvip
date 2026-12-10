@@ -113,7 +113,7 @@ export default function Header() {
             className="overflow-hidden lg:hidden"
           >
             <nav
-              className="container-x flex flex-col gap-1 pb-6 pt-2"
+              className="container-x flex max-h-[calc(100svh-4rem)] flex-col gap-1 overflow-y-auto overscroll-contain pb-6 pt-2"
               aria-label="Mobile"
             >
               {LINKS.map((l) => (

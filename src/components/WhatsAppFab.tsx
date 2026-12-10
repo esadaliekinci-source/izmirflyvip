@@ -9,9 +9,9 @@ import { useI18n } from "./I18nProvider";
 export default function WhatsAppFab({ label }: { label: string }) {
   const { locale } = useI18n();
   const base =
-    "flex h-14 w-14 items-center justify-center rounded-full text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition duration-300 hover:scale-110";
+    "flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full text-white shadow-lg shadow-black/40 ring-1 ring-white/20 transition duration-300 hover:scale-110";
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-center gap-3">
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-center gap-2.5 pb-[env(safe-area-inset-bottom)] sm:bottom-5 sm:right-5 sm:gap-3">
       <a
         href={siteConfig.instagramUrl}
         target="_blank"
@@ -19,7 +19,7 @@ export default function WhatsAppFab({ label }: { label: string }) {
         aria-label="Instagram"
         className={`${base} bg-[radial-gradient(circle_at_30%_107%,#fdf497_0%,#fdf497_5%,#fd5949_45%,#d6249f_60%,#285AEB_90%)]`}
       >
-        <Instagram className="h-7 w-7" aria-hidden="true" />
+        <Instagram className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
       </a>
       <a
         href={`https://wa.me/${siteConfig.whatsappNumber}`}
@@ -29,7 +29,7 @@ export default function WhatsAppFab({ label }: { label: string }) {
         onClick={() => trackWhatsapp({ locale, source: "fab" })}
         className={`${base} bg-[#25D366]`}
       >
-        <MessageCircle className="h-7 w-7" aria-hidden="true" />
+        <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
       </a>
     </div>
   );
