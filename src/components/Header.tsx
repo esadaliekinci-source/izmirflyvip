@@ -42,7 +42,9 @@ export default function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled || open ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl" : "bg-transparent",
+        scrolled || open
+          ? "border-b border-white/10 bg-ink/80 backdrop-blur-xl"
+          : "bg-transparent",
       )}
     >
       <div className="container-x flex h-16 items-center justify-between sm:h-20">
@@ -57,7 +59,9 @@ export default function Header() {
               href={localePath(locale, l.href)}
               className={cn(
                 "rounded-xl px-4 py-2 text-sm font-medium transition",
-                current === l.href ? "text-gold" : "text-white/70 hover:text-white",
+                current === l.href
+                  ? "text-gold"
+                  : "text-white/70 hover:text-white",
               )}
             >
               {dict.nav[l.key]}
@@ -69,7 +73,10 @@ export default function Header() {
           <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
-          <Link href={localePath(locale, "/transfer")} className="btn-gold hidden !px-5 !py-2.5 lg:inline-flex">
+          <Link
+            href={localePath(locale, "/transfer")}
+            className="btn-gold hidden !px-5 !py-2.5 lg:inline-flex"
+          >
             {dict.nav.book}
           </Link>
           <button
@@ -79,7 +86,11 @@ export default function Header() {
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {open ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -93,14 +104,19 @@ export default function Header() {
             transition={{ duration: 0.25 }}
             className="overflow-hidden lg:hidden"
           >
-            <nav className="container-x flex flex-col gap-1 pb-6 pt-2" aria-label="Mobile">
+            <nav
+              className="container-x flex flex-col gap-1 pb-6 pt-2"
+              aria-label="Mobile"
+            >
               {LINKS.map((l) => (
                 <Link
                   key={l.href}
                   href={localePath(locale, l.href)}
                   className={cn(
                     "rounded-xl px-4 py-3 text-base font-medium transition",
-                    current === l.href ? "bg-white/10 text-gold" : "text-white/80 hover:bg-white/5",
+                    current === l.href
+                      ? "bg-white/10 text-gold"
+                      : "text-white/80 hover:bg-white/5",
                   )}
                 >
                   {dict.nav[l.key]}
@@ -109,7 +125,10 @@ export default function Header() {
               <div className="mt-4">
                 <LanguageSwitcher variant="inline" />
               </div>
-              <Link href={localePath(locale, "/transfer")} className="btn-gold mt-5">
+              <Link
+                href={localePath(locale, "/transfer")}
+                className="btn-gold mt-5"
+              >
                 {dict.nav.book}
               </Link>
             </nav>

@@ -1,3 +1,6 @@
+import { formatDate as formatDateLocale } from "./format";
+import type { Locale } from "./i18n/config";
+
 const TZ = "Europe/Istanbul";
 
 /** Current date/time in Turkey as { date: "YYYY-MM-DD", time: "HH:mm" }. */
@@ -11,7 +14,8 @@ export function istanbulNow(): { date: string; time: string } {
     minute: "2-digit",
     hourCycle: "h23",
   }).formatToParts(new Date());
-  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "00";
+  const get = (type: string) =>
+    parts.find((p) => p.type === type)?.value ?? "00";
   return {
     date: `${get("year")}-${get("month")}-${get("day")}`,
     time: `${get("hour")}:${get("minute")}`,
@@ -29,7 +33,7 @@ export function isPast(date: string, time: string): boolean {
   return `${date}T${time}` < `${now.date}T${now.time}`;
 }
 
-/** "2026-11-27" -> "27.11.2026" */
-export function formatDate(date: string): string {
-  return date.split("-").reverse().join(".");
+/** "2026-11-27" -> locale-aware date ("27.11.2026" in Turkish). */
+export function formatDate(date: string, locale: Locale = "tr"): string {
+  return formatDateLocale(date, locale);
 }

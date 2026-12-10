@@ -53,7 +53,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply btn border border-white/15 text-white hover:bg-white/10;
   }
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/35 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
+    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3.5 text-[15px] text-white outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
   }
   .label {
     @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-white/55;
@@ -75,9 +75,34 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .road-lines {
-  background-image: linear-gradient(90deg, rgba(240, 220, 160, 0.7) 50%, transparent 50%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(240, 220, 160, 0.7) 50%,
+    transparent 50%
+  );
   background-size: 60px 3px;
   background-repeat: repeat-x;
+}
+
+/* Page transition (replaces the Framer Motion wrapper in template.tsx).
+   Matches the shared EASE token: cubic-bezier(0.22, 1, 0.36, 1). */
+.page-transition {
+  animation: page-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -94,14 +119,22 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 /* Site-wide backdrop: small photo islands drift gently. */
 .island {
   background-repeat: no-repeat;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.14);
-  animation: island-float var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
-  will-change: transform;
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.14);
+  animation: island-float var(--dur, 12s) ease-in-out var(--delay, 0s) infinite
+    alternate;
 }
 @keyframes island-float {
-  from { transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg)); }
-  to { transform: translate3d(6px, -16px, 0) rotate(calc(var(--rot, 0deg) * -1)); }
+  from {
+    transform: translate3d(0, 0, 0) rotate(var(--rot, 0deg));
+  }
+  to {
+    transform: translate3d(6px, -16px, 0) rotate(calc(var(--rot, 0deg) * -1));
+  }
 }
 @media (prefers-reduced-motion: reduce) {
-  .island { animation: none !important; }
+  .island {
+    animation: none !important;
+  }
 }

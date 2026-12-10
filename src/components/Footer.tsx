@@ -2,10 +2,21 @@ import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Link from "next/link";
 import { mailHref, phoneHref, siteConfig } from "@/lib/config";
 import type { Dictionary } from "@/lib/i18n";
-import { LOCALES, LOCALE_LABELS, localePath, type Locale } from "@/lib/i18n/config";
+import {
+  LOCALES,
+  LOCALE_LABELS,
+  localePath,
+  type Locale,
+} from "@/lib/i18n/config";
 import Logo from "./Logo";
 
-export default function Footer({ locale, dict }: { locale: Locale; dict: Dictionary }) {
+export default function Footer({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   const links = [
     { href: "/", label: dict.nav.home },
     { href: "/transfer", label: dict.nav.transfer },
@@ -20,8 +31,13 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
       <div className="container-x grid gap-10 py-14 md:grid-cols-4">
         <div className="md:col-span-2">
           <Logo />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">{dict.footer.tagline}</p>
-          <div className="mt-6 flex flex-wrap gap-2" aria-label={dict.footer.languages}>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/60">
+            {dict.footer.tagline}
+          </p>
+          <div
+            className="mt-6 flex flex-wrap gap-2"
+            aria-label={dict.footer.languages}
+          >
             {LOCALES.map((l) => (
               <Link
                 key={l}
@@ -44,7 +60,10 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <ul className="space-y-2.5 text-sm text-white/70">
             {links.map((l) => (
               <li key={l.href}>
-                <Link href={localePath(locale, l.href)} className="transition hover:text-gold">
+                <Link
+                  href={localePath(locale, l.href)}
+                  className="transition hover:text-gold"
+                >
                   {l.label}
                 </Link>
               </li>
@@ -56,38 +75,65 @@ export default function Footer({ locale, dict }: { locale: Locale; dict: Diction
           <h2 className="eyebrow mb-4">{dict.footer.contactTitle}</h2>
           <ul className="space-y-3 text-sm text-white/70">
             <li className="flex items-start gap-2.5">
-              <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <Phone
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
               <a href={phoneHref()} className="transition hover:text-gold">
                 {siteConfig.phone}
               </a>
             </li>
             <li className="flex items-start gap-2.5">
-              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <a href={mailHref()} className="break-all transition hover:text-gold">
+              <Mail
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <a
+                href={mailHref()}
+                className="break-all transition hover:text-gold"
+              >
                 {siteConfig.email}
               </a>
             </li>
             <li className="flex items-start gap-2.5">
-              <Instagram className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <a href={siteConfig.instagramUrl} target="_blank" rel="noopener noreferrer" className="transition hover:text-gold">
+              <Instagram
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
+              <a
+                href={siteConfig.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-gold"
+              >
                 {siteConfig.instagramHandle}
               </a>
             </li>
             <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+              <MapPin
+                className="mt-0.5 h-4 w-4 shrink-0 text-gold"
+                aria-hidden="true"
+              />
               <span>{siteConfig.address}</span>
             </li>
           </ul>
         </div>
       </div>
-      <nav aria-label="Legal" className="container-x flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/50">
+      <nav
+        aria-label="Legal"
+        className="container-x flex flex-wrap justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-xs text-white/50"
+      >
         {(["kvkk", "privacy", "cookies", "terms"] as const).map((k) => (
-          <Link key={k} href={localePath(locale, `/legal/${k}`)} className="transition hover:text-gold">
+          <Link
+            key={k}
+            href={localePath(locale, `/legal/${k}`)}
+            className="transition hover:text-gold"
+          >
             {dict.footer.legalLinks[k]}
           </Link>
         ))}
       </nav>
-      <div className="py-5 text-center text-xs text-white/40">
+      <div className="py-5 text-center text-xs text-white/60">
         © {new Date().getFullYear()} {siteConfig.brand}. {dict.footer.rights}
       </div>
     </footer>

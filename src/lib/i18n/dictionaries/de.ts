@@ -14,19 +14,23 @@ export const de: Dictionary = {
     },
     vehicles: {
       title: "Unsere Transferfahrzeuge",
-      description: "Komfortable VIP-Transferfahrzeuge für Ihre Gruppe und Ihr Gepäck: Megane, Vito und Sprinter.",
+      description:
+        "Komfortable VIP-Transferfahrzeuge für Ihre Gruppe und Ihr Gepäck: Megane, Vito und Sprinter.",
     },
     about: {
       title: "Über uns",
-      description: "Sichere, pünktliche und komfortable private Transfers in und um Izmir.",
+      description:
+        "Sichere, pünktliche und komfortable private Transfers in und um Izmir.",
     },
     faq: {
       title: "Häufige Fragen",
-      description: "Antworten zu unserem VIP-Transfer in Izmir, zu Preisen und zur Buchung.",
+      description:
+        "Antworten zu unserem VIP-Transfer in Izmir, zu Preisen und zur Buchung.",
     },
     contact: {
       title: "Kontakt",
-      description: "Erreichen Sie uns per Telefon, E-Mail oder WhatsApp für Buchungen und Fragen.",
+      description:
+        "Erreichen Sie uns per Telefon, E-Mail oder WhatsApp für Buchungen und Fragen.",
     },
     booking: {
       title: "Buchung",
@@ -37,6 +41,7 @@ export const de: Dictionary = {
     close: "Schließen",
     loading: "Wird geladen…",
     skip: "Zum Inhalt springen",
+    retry: "Erneut versuchen",
   },
   nav: {
     home: "Startseite",
@@ -53,8 +58,13 @@ export const de: Dictionary = {
     badge: "Premium VIP Transfer",
     title1: "Komfortable Fahrt,",
     title2: "Sicherer Transfer",
-    subtitle: "Private VIP-Transfers ab Flughafen, Hotels und zwischen Städten in und um Izmir.",
-    trust: ["Klare, transparente Preise", "Professionelle Fahrer", "Einfache Online-Buchung"],
+    subtitle:
+      "Private VIP-Transfers ab Flughafen, Hotels und zwischen Städten in und um Izmir.",
+    trust: [
+      "Klare, transparente Preise",
+      "Professionelle Fahrer",
+      "Einfache Online-Buchung",
+    ],
   },
   panel: {
     from: "Von",
@@ -75,19 +85,26 @@ export const de: Dictionary = {
     past_date: "Datum und Uhrzeit dürfen nicht in der Vergangenheit liegen.",
     too_many_passengers:
       "Online-Preise sind für bis zu {max} Personen verfügbar. Für größere Gruppen kontaktieren Sie uns bitte.",
-    price_unavailable: "Für dieses Fahrzeug gibt es auf dieser Strecke keinen Online-Preis. Bitte kontaktieren Sie uns.",
-    route_unavailable: "Diese Strecke ist derzeit nicht verfügbar. Bitte wählen Sie ein anderes Gebiet.",
-    rate_limited: "Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut.",
+    price_unavailable:
+      "Für dieses Fahrzeug gibt es auf dieser Strecke keinen Online-Preis. Bitte kontaktieren Sie uns.",
+    route_unavailable:
+      "Diese Strecke ist derzeit nicht verfügbar. Bitte wählen Sie ein anderes Gebiet.",
+    rate_limited:
+      "Zu viele Versuche. Bitte warten Sie kurz und versuchen Sie es erneut.",
     generic: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-    quote_expired: "Das Preisangebot ist abgelaufen. Bitte berechnen Sie den Preis erneut.",
+    quote_expired:
+      "Das Preisangebot ist abgelaufen. Bitte berechnen Sie den Preis erneut.",
     nameInvalid: "Bitte geben Sie Ihren vollständigen Namen ein.",
     phoneInvalid: "Bitte geben Sie eine gültige Telefonnummer ein.",
     emailInvalid: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
     addressInvalid: "Bitte geben Sie die Adresse ein.",
-    capacity_exceeded: "Das gewählte Fahrzeug ist für diese Personenzahl zu klein.",
-    luggage_exceeded: "Die Gepäckkapazität des gewählten Fahrzeugs wird überschritten.",
+    capacity_exceeded:
+      "Das gewählte Fahrzeug ist für diese Personenzahl zu klein.",
+    luggage_exceeded:
+      "Die Gepäckkapazität des gewählten Fahrzeugs wird überschritten.",
     vehicle_unavailable: "Das gewählte Fahrzeug ist derzeit nicht verfügbar.",
-    invalid_request: "Einige Angaben sind ungültig. Bitte prüfen Sie Ihre Eingaben.",
+    invalid_request:
+      "Einige Angaben sind ungültig. Bitte prüfen Sie Ihre Eingaben.",
     no_vehicles: "Derzeit sind keine Fahrzeuge verfügbar.",
   },
   wizard: {
@@ -106,13 +123,20 @@ export const de: Dictionary = {
     selected: "Ausgewählt",
     unavailable: "Für diese Personenzahl nicht geeignet",
     route: "Route",
-    priceOnRequest: "Schreiben Sie uns, um den Preis für dieses Fahrzeug auf dieser Strecke zu erhalten.",
+    priceOnRequest:
+      "Schreiben Sie uns, um den Preis für dieses Fahrzeug auf dieser Strecke zu erhalten.",
     askPrice: "Preis anfragen",
     vehicle: "Gewähltes Fahrzeug",
     price: "Gesamtpreis",
     proceed: "Weiter zur Buchung",
     priceNote: "Dies ist der Festpreis für diese Strecke.",
-    notListed: "Ihr Gebiet fehlt in der Liste? Fragen Sie den Preis per WhatsApp an.",
+    notListed:
+      "Ihr Gebiet fehlt in der Liste? Fragen Sie den Preis per WhatsApp an.",
+    askPriceMessage:
+      "Hallo, ich möchte einen Preis für einen {vehicle}-Transfer auf der Strecke {route} erhalten.",
+    askPriceMessageNoVehicle:
+      "Hallo, ich möchte einen Transferpreis für ein Gebiet anfragen, das nicht in der Liste steht.",
+    whatsappGreeting: "Hallo",
   },
   vehicle: {
     passengers: "Personen",
@@ -121,7 +145,8 @@ export const de: Dictionary = {
   },
   booking: {
     title: "Buchung abschließen",
-    subtitle: "Geben Sie Ihre Daten ein; Ihre Anfrage erreicht uns über WhatsApp.",
+    subtitle:
+      "Geben Sie Ihre Daten ein; Ihre Anfrage erreicht uns über WhatsApp.",
     summaryTitle: "Transferübersicht",
     name: "Vor- und Nachname",
     phone: "Telefon",
@@ -152,25 +177,40 @@ export const de: Dictionary = {
     openWhatsappWeb: "In WhatsApp Web öffnen",
     copyMessage: "Nachricht kopieren",
     copied: "Kopiert ✓",
-    whatsappHelp: "Hängt die WhatsApp-Desktop-App bei „Chat wird gestartet“, öffnen Sie WhatsApp Web oder kopieren Sie die Nachricht und senden Sie sie selbst an +90 552 879 81 99.",
+    whatsappHelp:
+      "Hängt die WhatsApp-Desktop-App bei „Chat wird gestartet“, öffnen Sie WhatsApp Web oder kopieren Sie die Nachricht und senden Sie sie selbst an {phone}.",
     newTransfer: "Neuer Transfer",
     privacy: "Ihre Daten werden nur zur Bearbeitung Ihrer Buchung verwendet.",
     changeRoute: "Route ändern",
   },
   home: {
     routesTitle: "Beliebte Strecken",
-    routesSubtitle: "Unsere gefragtesten Transferrouten. Wählen Sie eine und sehen Sie sofort den Preis.",
+    routesSubtitle:
+      "Unsere gefragtesten Transferrouten. Wählen Sie eine und sehen Sie sofort den Preis.",
     routesCta: "Preis ansehen",
     vehiclesTitle: "Unsere Fahrzeuge",
-    vehiclesSubtitle: "Komfortable, gepflegte Fahrzeuge für Ihre Gruppe und Ihr Gepäck.",
+    vehiclesSubtitle:
+      "Komfortable, gepflegte Fahrzeuge für Ihre Gruppe und Ihr Gepäck.",
     vehiclesAll: "Alle Fahrzeuge ansehen",
     howTitle: "So funktioniert es",
     howSubtitle: "Ihre Buchung ist in vier einfachen Schritten fertig.",
     steps: [
-      { title: "Strecke wählen", text: "Wählen Sie das Gebiet, in das oder vom Flughafen aus Sie reisen." },
-      { title: "Fahrzeug wählen", text: "Wählen Sie das passende Fahrzeug für Ihre Gruppe." },
-      { title: "Preis ansehen", text: "Sehen Sie einen festen, klaren Preis für Ihre Strecke." },
-      { title: "Buchen", text: "Geben Sie Ihre Daten ein; Ihre Anfrage erreicht uns über WhatsApp." },
+      {
+        title: "Strecke wählen",
+        text: "Wählen Sie das Gebiet, in das oder vom Flughafen aus Sie reisen.",
+      },
+      {
+        title: "Fahrzeug wählen",
+        text: "Wählen Sie das passende Fahrzeug für Ihre Gruppe.",
+      },
+      {
+        title: "Preis ansehen",
+        text: "Sehen Sie einen festen, klaren Preis für Ihre Strecke.",
+      },
+      {
+        title: "Buchen",
+        text: "Geben Sie Ihre Daten ein; Ihre Anfrage erreicht uns über WhatsApp.",
+      },
     ],
     mapEyebrow: "Transparente Preise",
     fixedBadge: "Festpreis",
@@ -179,18 +219,38 @@ export const de: Dictionary = {
       "Der Preis für jedes Gebiet steht im Voraus fest. Den Gesamtbetrag sehen Sie klar vor der Buchung.",
     whyTitle: "Warum wir?",
     why: [
-      { title: "Festpreise", text: "Ein klarer, vorab festgelegter Preis für jede Strecke." },
-      { title: "Einfache Buchung", text: "In wenigen Schritten buchen, auch bequem mit dem Handy." },
-      { title: "Komfortable Fahrzeuge", text: "Bequeme Optionen passend zu Personen und Gepäck." },
+      {
+        title: "Festpreise",
+        text: "Ein klarer, vorab festgelegter Preis für jede Strecke.",
+      },
+      {
+        title: "Einfache Buchung",
+        text: "In wenigen Schritten buchen, auch bequem mit dem Handy.",
+      },
+      {
+        title: "Komfortable Fahrzeuge",
+        text: "Bequeme Optionen passend zu Personen und Gepäck.",
+      },
     ],
     ctaTitle: "Planen Sie Ihre Reise",
     ctaText: "Die Preisberechnung dauert nur eine Minute.",
     ctaButton: "Preis berechnen",
-    jsonLdDescription: "Privater VIP-Transfer ab Flughafen, Hotels und zwischen Städten in und um Izmir.",
+    jsonLdDescription:
+      "Privater VIP-Transfer ab Flughafen, Hotels und zwischen Städten in und um Izmir.",
+  },
+  reviews: {
+    eyebrow: "Google-Bewertungen",
+    title: "Das sagen unsere Gäste",
+    subtitle: "Echte Gästebewertungen von Google.",
+    ratingLabel: "Google-Bewertung",
+    basedOn: "Basierend auf {count} Google-Bewertungen",
+    starsAria: "{rating} von 5 Sternen",
+    readAll: "Alle Bewertungen auf Google lesen",
   },
   vehiclesPage: {
     title: "Unsere Transferfahrzeuge",
-    subtitle: "Jedes Fahrzeug wird mit Fahrer angeboten. Der Preis wird für Ihre Route berechnet.",
+    subtitle:
+      "Jedes Fahrzeug wird mit Fahrer angeboten. Der Preis wird für Ihre Route berechnet.",
     note: "Die Kapazitäten zeigen die maximale Anzahl an Personen und Koffern.",
     cta: "Mit diesem Fahrzeug berechnen",
   },
@@ -204,9 +264,18 @@ export const de: Dictionary = {
     ],
     valuesTitle: "Unsere Werte",
     values: [
-      { title: "Sicherheit", text: "Die Sicherheit unserer Fahrgäste steht an erster Stelle." },
-      { title: "Pünktlichkeit", text: "Wir respektieren Ihre Zeit und richten uns nach Ihrem Plan." },
-      { title: "Komfort", text: "Eine entspannte Fahrt mit gepflegten Fahrzeugen und professionellen Fahrern." },
+      {
+        title: "Sicherheit",
+        text: "Die Sicherheit unserer Fahrgäste steht an erster Stelle.",
+      },
+      {
+        title: "Pünktlichkeit",
+        text: "Wir respektieren Ihre Zeit und richten uns nach Ihrem Plan.",
+      },
+      {
+        title: "Komfort",
+        text: "Eine entspannte Fahrt mit gepflegten Fahrzeugen und professionellen Fahrern.",
+      },
     ],
   },
   faq: {
@@ -254,6 +323,8 @@ export const de: Dictionary = {
     formMessage: "Ihre Nachricht",
     formSend: "Per WhatsApp senden",
     formHint: "Ihre Nachricht öffnet sich fertig in WhatsApp.",
+    formNameError: "Bitte geben Sie Ihren Namen ein.",
+    formMessageError: "Bitte geben Sie Ihre Nachricht ein.",
   },
   footer: {
     tagline: "Premium VIP-Transfers in und um Izmir.",
@@ -261,9 +332,15 @@ export const de: Dictionary = {
     contactTitle: "Kontakt",
     languages: "Sprache",
     rights: "Alle Rechte vorbehalten.",
-    legalLinks: { kvkk: "KVKK-Datenschutzhinweis", privacy: "Datenschutzerklärung", cookies: "Cookie-Richtlinie", terms: "Nutzungs- und Buchungsbedingungen" },
+    legalLinks: {
+      kvkk: "KVKK-Datenschutzhinweis",
+      privacy: "Datenschutzerklärung",
+      cookies: "Cookie-Richtlinie",
+      terms: "Nutzungs- und Buchungsbedingungen",
+    },
     legalUpdated: "Zuletzt aktualisiert",
-    legalNote: "Dieser Text wird zur Orientierung auf Englisch angezeigt. Maßgeblich ist die türkische Fassung.",
+    legalNote:
+      "Dies ist eine Übersetzung zur Information. Im Falle von Abweichungen ist die türkische bzw. englische Originalfassung maßgeblich.",
     consentPre: "Mit Ihrer Buchung bestätigen Sie, dass Sie den",
     consentAnd: "und die",
     consentPost: "gelesen haben.",

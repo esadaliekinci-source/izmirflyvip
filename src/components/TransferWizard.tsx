@@ -1,33 +1,51 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, Car, Loader2, MessageCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Car,
+  Loader2,
+  MessageCircle,
+} from "lucide-react";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { trackQuote, trackVehicle, trackWhatsapp } from "@/lib/analytics";
 import { ApiError, api } from "@/lib/client-api";
 import { siteConfig } from "@/lib/config";
 import { addDays, isPast, istanbulNow } from "@/lib/datetime";
 import { loadDraft, saveDraft } from "@/lib/draft";
-import { errorMessage } from "@/lib/i18n";
+import { errorMessage, fmt } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n/config";
 import { routeLabels } from "@/lib/pricing";
 import type { DestinationOption, Direction, Quote } from "@/lib/types";
 import { whatsappUrl } from "@/lib/whatsapp";
-import AnimatedNumber from "./AnimatedNumber";
 import { useI18n } from "./I18nProvider";
 import RouteFields from "./RouteFields";
-import RouteIllustration from "./RouteIllustration";
 import StepProgress from "./StepProgress";
 import VehicleOption from "./VehicleOption";
 import { DateField, PassengerStepper, TimeField } from "./fields";
 
-const keyOf = (direction: Direction, destination: DestinationOption | null, passengers: number) =>
-  JSON.stringify([direction, destination?.id, passengers]);
+// Decorative animation is code-split and only fetched when its step renders.
+const RouteIllustration = dynamic(() => import("./RouteIllustration"), {
+  ssr: false,
+});
+const AnimatedNumber = dynamic(() => import("./AnimatedNumber"));
+
+const keyOf = (
+  direction: Direction,
+  destination: DestinationOption | null,
+  passengers: number,
+) => JSON.stringify([direction, destination?.id, passengers]);
 
 function ErrorBanner({ message }: { message: string | null }) {
   if (!message) return null;
   return (
-    <p role="alert" className="mt-5 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200">
+    <p
+      role="alert"
+      className="mt-5 rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200"
+    >
       {message}
     </p>
   );
@@ -46,7 +64,9 @@ export default function TransferWizard({
 
   const [step, setStep] = useState(1);
   const [direction, setDirection] = useState<Direction>("from_airport");
-  const [destination, setDestination] = useState<DestinationOption | null>(null);
+  const [destination, setDestination] = useState<DestinationOption | null>(
+    null,
+  );
   const [date, setDate] = useState("");
   const [minDate, setMinDate] = useState("");
   const [time, setTime] = useState("12:00");
@@ -57,22 +77,50 @@ export default function TransferWizard({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function runQuote(dir: Direction, dest: DestinationOption, p: number, d: string, tm: string) {
+  async function runQuote(
+    dir: Direction,
+    dest: DestinationOption,
+    p: number,
+    d: string,
+    tm: string,
+  ) {
     setLoading(true);
     setError(null);
     try {
       const q = await api<Quote>("/api/quote", {
         method: "POST",
-        body: JSON.stringify({ destinationId: dest.id, direction: dir, passengers: p }),
+        body: JSON.stringify({
+          destinationId: dest.id,
+          direction: dir,
+          passengers: p,
+        }),
       });
       setQuote(q);
       setQuoteKey(keyOf(dir, dest, p));
       setVehicleId(null);
-      saveDraft({ direction: dir, destination: dest, date: d, time: tm, passengers: p, quote: q, vehicleId: null, autoQuote: false });
+      trackQuote({
+        locale,
+        direction: dir,
+        vehicleCount: q.vehicles.length,
+      });
+      saveDraft({
+        direction: dir,
+        destination: dest,
+        date: d,
+        time: tm,
+        passengers: p,
+        quote: q,
+        vehicleId: null,
+        autoQuote: false,
+      });
       setStep(3);
     } catch (e) {
       const err = e instanceof ApiError ? e : new ApiError("generic", 0);
-      setError(errorMessage(dict, err.code, { max: Number(err.data?.max ?? maxPassengers) }));
+      setError(
+        errorMessage(dict, err.code, {
+          max: Number(err.data?.max ?? maxPassengers),
+        }),
+      );
       setStep(2);
     } finally {
       setLoading(false);
@@ -86,7 +134,10 @@ export default function TransferWizard({
     const d = loadDraft();
     const dir: Direction = d.direction ?? "from_airport";
     // Ignore a remembered destination that is no longer offered.
-    const dest = d.destination && destinations.some((o) => o.id === d.destination?.id) ? d.destination : null;
+    const dest =
+      d.destination && destinations.some((o) => o.id === d.destination?.id)
+        ? d.destination
+        : null;
     const p = d.passengers ?? 2;
     const dt = d.date && d.date >= now.date ? d.date : addDays(now.date, 1);
     const tm = d.time ?? "12:00";
@@ -120,7 +171,9 @@ export default function TransferWizard({
     if (!date || !time) return setError(dict.errors.dateRequired);
     if (isPast(date, time)) return setError(dict.errors.past_date);
     if (passengers > maxPassengers) {
-      return setError(errorMessage(dict, "too_many_passengers", { max: maxPassengers }));
+      return setError(
+        errorMessage(dict, "too_many_passengers", { max: maxPassengers }),
+      );
     }
     setError(null);
     if (quote && quoteKey === keyOf(direction, destination, passengers)) {
@@ -134,26 +187,54 @@ export default function TransferWizard({
   function selectVehicle(id: string) {
     setVehicleId(id);
     saveDraft({ vehicleId: id });
+    trackVehicle({ locale, vehicleId: id });
     setStep(4);
   }
 
   function goBooking() {
-    saveDraft({ direction, destination, date, time, passengers, quote, vehicleId, autoQuote: false });
+    saveDraft({
+      direction,
+      destination,
+      date,
+      time,
+      passengers,
+      quote,
+      vehicleId,
+      autoQuote: false,
+    });
     router.push(localePath(locale, "/booking"));
   }
 
-  const selected = quote?.vehicles.find((v) => v.id === vehicleId && v.price !== null) ?? null;
+  const selected =
+    quote?.vehicles.find((v) => v.id === vehicleId && v.price !== null) ?? null;
   const labels = destination ? routeLabels(direction, destination.name) : null;
   const askHref = (vehicleName: string) =>
     whatsappUrl(
       siteConfig.whatsappNumber,
-      labels ? `Merhaba, ${labels.from} → ${labels.to} transferi için ${vehicleName} fiyatı almak istiyorum.` : "Merhaba",
+      labels
+        ? fmt(dict.wizard.askPriceMessage, {
+            route: `${labels.from} → ${labels.to}`,
+            vehicle: vehicleName,
+          })
+        : dict.wizard.whatsappGreeting,
     );
-  const stepTitle = [dict.wizard.step1Title, dict.wizard.step2Title, dict.wizard.step3Title, dict.wizard.step4Title][step - 1];
+  const stepTitle = [
+    dict.wizard.step1Title,
+    dict.wizard.step2Title,
+    dict.wizard.step3Title,
+    dict.wizard.step4Title,
+  ][step - 1];
 
   const back = (to: number) => (
-    <button type="button" onClick={() => { setError(null); setStep(to); }} className="btn-ghost">
-      <ArrowLeft className="h-4 w-4" />
+    <button
+      type="button"
+      onClick={() => {
+        setError(null);
+        setStep(to);
+      }}
+      className="btn-ghost"
+    >
+      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
       {dict.wizard.back}
     </button>
   );
@@ -171,18 +252,31 @@ export default function TransferWizard({
           transition={{ duration: 0.25 }}
         >
           {loading ? (
-            <div className="flex flex-col items-center justify-center gap-3 py-16 text-center" role="status" aria-live="polite">
-              <Loader2 className="h-8 w-8 animate-spin text-gold" />
+            <div
+              className="flex flex-col items-center justify-center gap-3 py-16 text-center"
+              role="status"
+              aria-live="polite"
+            >
+              <Loader2
+                className="h-8 w-8 animate-spin text-gold"
+                aria-hidden="true"
+              />
               <p className="font-display text-xl">{dict.wizard.calculating}</p>
-              <p className="text-sm text-white/50">{dict.wizard.calculatingHint}</p>
+              <p className="text-sm text-white/50">
+                {dict.wizard.calculatingHint}
+              </p>
             </div>
           ) : (
             <>
-              <h2 className="font-display text-2xl font-semibold sm:text-3xl">{stepTitle}</h2>
+              <h2 className="font-display text-2xl font-semibold sm:text-3xl">
+                {stepTitle}
+              </h2>
 
               {step === 1 && (
                 <div>
-                  <p className="mt-2 text-sm text-white/60">{dict.wizard.step1Hint}</p>
+                  <p className="mt-2 text-sm text-white/60">
+                    {dict.wizard.step1Hint}
+                  </p>
                   <RouteFields
                     className="mt-6"
                     direction={direction}
@@ -192,19 +286,30 @@ export default function TransferWizard({
                     options={destinations}
                   />
                   <a
-                    href={whatsappUrl(siteConfig.whatsappNumber, "Merhaba, listede olmayan bir bölgeye transfer fiyatı almak istiyorum.")}
+                    href={whatsappUrl(
+                      siteConfig.whatsappNumber,
+                      dict.wizard.askPriceMessageNoVehicle,
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackWhatsapp({ locale, source: "wizard" })}
                     className="mt-5 inline-flex items-center gap-2 text-sm text-white/60 transition hover:text-gold"
                   >
-                    <MessageCircle className="h-4 w-4 text-gold" />
+                    <MessageCircle
+                      className="h-4 w-4 text-gold"
+                      aria-hidden="true"
+                    />
                     {dict.wizard.notListed}
                   </a>
                   <ErrorBanner message={error} />
                   <div className="mt-8 flex justify-end">
-                    <button type="button" onClick={goStep2} className="btn-gold">
+                    <button
+                      type="button"
+                      onClick={goStep2}
+                      className="btn-gold"
+                    >
                       {dict.wizard.continue}
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -214,12 +319,24 @@ export default function TransferWizard({
                 <div>
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/60">
                     <span className="truncate">{labels?.from}</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-gold" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-gold"
+                      aria-hidden="true"
+                    />
                     <span className="truncate">{labels?.to}</span>
                   </p>
                   <div className="mt-6 grid gap-4 sm:grid-cols-2">
-                    <DateField label={dict.panel.date} value={date} min={minDate} onChange={setDate} />
-                    <TimeField label={dict.panel.time} value={time} onChange={setTime} />
+                    <DateField
+                      label={dict.panel.date}
+                      value={date}
+                      min={minDate}
+                      onChange={setDate}
+                    />
+                    <TimeField
+                      label={dict.panel.time}
+                      value={time}
+                      onChange={setTime}
+                    />
                     <div className="sm:col-span-2">
                       <PassengerStepper
                         label={dict.panel.passengers}
@@ -232,9 +349,13 @@ export default function TransferWizard({
                   <ErrorBanner message={error} />
                   <div className="mt-8 flex justify-between gap-3">
                     {back(1)}
-                    <button type="button" onClick={goStep3} className="btn-gold">
+                    <button
+                      type="button"
+                      onClick={goStep3}
+                      className="btn-gold"
+                    >
                       {dict.wizard.continue}
-                      <ArrowRight className="h-4 w-4" />
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </div>
@@ -244,7 +365,10 @@ export default function TransferWizard({
                 <div>
                   <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-white/60">
                     <span className="truncate">{labels?.from}</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-gold" />
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-gold"
+                      aria-hidden="true"
+                    />
                     <span className="truncate">{labels?.to}</span>
                   </p>
                   <div className="mt-6 space-y-4">
@@ -263,54 +387,78 @@ export default function TransferWizard({
                 </div>
               )}
 
-              {step === 4 && quote && selected && labels && selected.price !== null && (
-                <div>
-                  <div className="mt-6 grid gap-6 lg:grid-cols-5">
-                    <div className="overflow-hidden rounded-3xl border border-white/10 lg:col-span-3">
-                      <RouteIllustration from={labels.from} to={labels.to} badge={dict.home.fixedBadge} />
+              {step === 4 &&
+                quote &&
+                selected &&
+                labels &&
+                selected.price !== null && (
+                  <div>
+                    <div className="mt-6 grid gap-6 lg:grid-cols-5">
+                      <div className="overflow-hidden rounded-3xl border border-white/10 lg:col-span-3">
+                        <RouteIllustration
+                          from={labels.from}
+                          to={labels.to}
+                          badge={dict.home.fixedBadge}
+                        />
+                      </div>
+                      <dl className="space-y-4 lg:col-span-2">
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                          <dt className="label !mb-1">{dict.wizard.route}</dt>
+                          <dd className="space-y-1 text-sm">
+                            <p className="flex items-start gap-2">
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-light text-[11px] font-bold text-ink">
+                                A
+                              </span>
+                              {labels.from}
+                            </p>
+                            <p className="flex items-start gap-2">
+                              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-ink">
+                                B
+                              </span>
+                              {labels.to}
+                            </p>
+                          </dd>
+                        </div>
+                        <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                          <dt className="label !mb-1">{dict.wizard.vehicle}</dt>
+                          <dd className="flex items-center gap-2 text-lg font-semibold">
+                            <Car
+                              className="h-5 w-5 text-gold"
+                              aria-hidden="true"
+                            />
+                            {selected.name}
+                          </dd>
+                        </div>
+                        <div className="rounded-2xl border border-gold/40 bg-gold/10 p-5">
+                          <dt className="label !mb-1">{dict.wizard.price}</dt>
+                          <dd className="font-display text-4xl font-semibold">
+                            <span className="gold-text">
+                              <AnimatedNumber
+                                value={selected.price}
+                                locale={locale}
+                              />
+                            </span>{" "}
+                            <span className="text-xl text-white/60">TL</span>
+                          </dd>
+                          <p className="mt-2 text-xs text-white/50">
+                            {dict.wizard.priceNote}
+                          </p>
+                        </div>
+                      </dl>
                     </div>
-                    <dl className="space-y-4 lg:col-span-2">
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                        <dt className="label !mb-1">{dict.wizard.route}</dt>
-                        <dd className="space-y-1 text-sm">
-                          <p className="flex items-start gap-2">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-light text-[11px] font-bold text-ink">A</span>
-                            {labels.from}
-                          </p>
-                          <p className="flex items-start gap-2">
-                            <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold text-[11px] font-bold text-ink">B</span>
-                            {labels.to}
-                          </p>
-                        </dd>
-                      </div>
-                      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-4">
-                        <dt className="label !mb-1">{dict.wizard.vehicle}</dt>
-                        <dd className="flex items-center gap-2 text-lg font-semibold">
-                          <Car className="h-5 w-5 text-gold" />
-                          {selected.name}
-                        </dd>
-                      </div>
-                      <div className="rounded-2xl border border-gold/40 bg-gold/10 p-5">
-                        <dt className="label !mb-1">{dict.wizard.price}</dt>
-                        <dd className="font-display text-4xl font-semibold">
-                          <span className="gold-text">
-                            <AnimatedNumber value={selected.price} />
-                          </span>{" "}
-                          <span className="text-xl text-white/60">TL</span>
-                        </dd>
-                        <p className="mt-2 text-xs text-white/50">{dict.wizard.priceNote}</p>
-                      </div>
-                    </dl>
+                    <div className="mt-8 flex flex-col-reverse justify-between gap-3 sm:flex-row">
+                      {back(3)}
+                      <button
+                        type="button"
+                        onClick={goBooking}
+                        className="btn-gold"
+                      >
+                        {dict.wizard.proceed}
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </div>
-                  <div className="mt-8 flex flex-col-reverse justify-between gap-3 sm:flex-row">
-                    {back(3)}
-                    <button type="button" onClick={goBooking} className="btn-gold">
-                      {dict.wizard.proceed}
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              )}
+                )}
             </>
           )}
         </motion.div>
