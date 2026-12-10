@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
-import LuxBackground from "@/components/LuxBackground";
+import BarsBackground from "@/components/BarsBackground";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { getRates } from "@/lib/settings";
@@ -78,17 +78,19 @@ export default async function LocaleLayout({
         >
           {dict.common.skip}
         </a>
-        <LuxBackground />
-        <div className="relative z-10">
-          <I18nProvider locale={locale} dict={dict} rates={rates}>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer locale={locale} dict={dict} />
-            <WhatsAppFab label={dict.contact.whatsapp} />
-            <QuickEditHotkey />
-          </I18nProvider>
-          <VercelAnalytics />
-          <VercelSpeedInsights />
+        <div className="relative">
+          <BarsBackground />
+          <div className="relative z-10">
+            <I18nProvider locale={locale} dict={dict} rates={rates}>
+              <Header />
+              <main id="main">{children}</main>
+              <Footer locale={locale} dict={dict} />
+              <WhatsAppFab label={dict.contact.whatsapp} />
+              <QuickEditHotkey />
+            </I18nProvider>
+            <VercelAnalytics />
+            <VercelSpeedInsights />
+          </div>
         </div>
       </body>
     </html>
