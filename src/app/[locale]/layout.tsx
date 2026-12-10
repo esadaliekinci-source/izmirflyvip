@@ -1,3 +1,4 @@
+import SilkBackground from "@/components/SilkBackground";
 import type { Metadata, Viewport } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import type { ReactNode } from "react";
@@ -36,7 +37,7 @@ export function generateStaticParams() {
 export const revalidate = 300;
 
 export const viewport: Viewport = {
-  themeColor: "#0D1730",
+  themeColor: "#031417",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,6 +78,7 @@ export default async function LocaleLayout({
         >
           {dict.common.skip}
         </a>
+        <SilkBackground />
         <div className="relative z-10">
           <I18nProvider locale={locale} dict={dict} rates={rates}>
             <Header />
