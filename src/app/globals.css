@@ -57,7 +57,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
   .glass {
-    @apply border border-white/10 bg-ink/80 sm:bg-ink/65 sm:backdrop-blur-md; /* no blur on phones: smoother scrolling on Android */
+    @apply border border-white/10 bg-ink/95 sm:bg-ink/90 sm:backdrop-blur-md; /* no blur on phones: smoother scrolling on Android */
   }
   .card {
     @apply glass rounded-3xl sm:shadow-card; /* big soft shadows are costly to paint on phones */
