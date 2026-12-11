@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "framer-motion";
 
 /**
  * The hero Vito: drives in from the right on load and settles, then idles with a light suspension bob.
- * The road marking under it keeps scrolling and speed streaks sweep past while it arrives.
+ * Speed streaks sweep past while it arrives.
  */
 export default function HeroCar() {
   const reduce = useReducedMotion();
@@ -49,9 +49,6 @@ export default function HeroCar() {
           />
         </div>
       </motion.div>
-
-      <div className="absolute inset-x-[-50%] bottom-[3%] h-[3px] road-lines opacity-70 lg:animate-road [animation-direction:reverse]" />
-      <div className="absolute inset-x-[-50%] bottom-[3%] h-px translate-y-[-8px] bg-gold/20" />
     </div>
   );
 }
