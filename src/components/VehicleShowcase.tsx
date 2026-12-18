@@ -1,4 +1,5 @@
 import { Check, Luggage, Users } from "lucide-react";
+import { countLabel } from "@/lib/plural";
 import Image from "next/image";
 import Link from "next/link";
 import type { Dictionary } from "@/lib/i18n";
@@ -51,11 +52,11 @@ export default function VehicleShowcase({ vehicle, dict, locale, cta }: Props) {
       <div className="mt-3 flex flex-wrap gap-2 text-sm text-white/75">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
           <Users className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-          {vehicle.capacity} {dict.vehicle.passengers}
+          {countLabel(vehicle.capacity, dict.vehicle.passengersCount, locale)}
         </span>
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
           <Luggage className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-          {vehicle.luggageCapacity} {dict.vehicle.luggage}
+          {countLabel(vehicle.luggageCapacity, dict.vehicle.luggageCount, locale)}
         </span>
       </div>
 

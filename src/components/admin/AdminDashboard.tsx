@@ -141,7 +141,7 @@ function BookingsTab() {
                     <p className="truncate text-sm text-white/60">
                       {b.fromAddress} → {b.toAddress}
                     </p>
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-white/60">
                       {b.vehicleName} · {b.passengerCount} yolcu
                     </p>
                   </div>
@@ -601,7 +601,7 @@ function ReviewsTab() {
             <li key={r.id} className="card p-5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-semibold">
-                  {r.authorName} <span className="text-xs font-normal text-white/45">· {r.email} · {r.locale.toUpperCase()} · {formatDate(r.createdAt.slice(0, 10))}</span>
+                  {r.authorName} <span className="text-xs font-normal text-white/60">· {r.email} · {r.locale.toUpperCase()} · {formatDate(r.createdAt.slice(0, 10))}</span>
                 </p>
                 <span className="inline-flex items-center gap-0.5" aria-label={`${r.rating} / 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (

@@ -12,11 +12,46 @@ function fromEnv(
   return v && !placeholders.includes(v) ? v : fallback;
 }
 
+const PRODUCTION_FALLBACK_URL = "https://izmirflyvip.vercel.app";
+
+/**
+ * Public site URL used for canonical links, hreflang, sitemap and OG tags.
+ * A localhost value is never used in a production build: we fall back to Vercel's
+ * production domain (or the known public URL) instead.
+ */
+function resolveSiteUrl(): string {
+  const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  const isLocal = (u: string) => /\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(u);
+  const isProd =
+    process.env.VERCEL_ENV === "production" ||
+    (process.env.NODE_ENV === "production" && !!process.env.VERCEL);
+  let url: string;
+  if (explicit && !(isProd && isLocal(explicit))) {
+    url = explicit;
+  } else if (isProd) {
+    const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+    url = vercelHost ? `https://${vercelHost}` : PRODUCTION_FALLBACK_URL;
+  } else {
+    url = explicit || "http://localhost:3000";
+  }
+  return url.replace(/\/$/, "");
+}
+
+/** Airport name per language. The Turkish one is also stored with bookings. */
+export const AIRPORT_NAMES = {
+  tr: "İzmir Adnan Menderes Havalimanı",
+  en: "Izmir Adnan Menderes Airport",
+  de: "Flughafen Izmir Adnan Menderes",
+  ru: "Аэропорт Измир Аднан Мендерес",
+} as const;
+
+export function airportNameFor(locale: keyof typeof AIRPORT_NAMES = "tr"): string {
+  return AIRPORT_NAMES[locale] ?? AIRPORT_NAMES.tr;
+}
+
 export const siteConfig = {
   brand: "İzmir Fly VIP Transfer",
-  siteUrl: (
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ).replace(/\/$/, ""),
+  siteUrl: resolveSiteUrl(),
   /** WhatsApp number, digits only, with country code. */
   whatsappNumber: fromEnv(
     process.env.NEXT_PUBLIC_WHATSAPP_NUMBER,
@@ -77,7 +112,7 @@ export const siteConfig = {
   ),
   companyTaxInfo: process.env.NEXT_PUBLIC_COMPANY_TAX_INFO?.trim() ?? "",
   /** All transfers start or end here. */
-  airportName: "İzmir Adnan Menderes Havalimanı",
+  airportName: AIRPORT_NAMES.tr,
   /** How long a calculated quote stays valid. */
   quoteTtlMinutes: 30,
 } as const;

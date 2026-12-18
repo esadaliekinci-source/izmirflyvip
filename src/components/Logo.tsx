@@ -7,8 +7,8 @@ export default function Logo({ className = "" }: { className?: string }) {
     <Image
       src="/logo.png"
       alt={siteConfig.brand}
-      width={532}
-      height={167}
+      width={153}
+      height={48}
       priority
       className={`h-11 w-auto select-none sm:h-12 ${className}`}
     />

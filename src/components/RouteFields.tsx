@@ -10,7 +10,7 @@ import {
   type KeyboardEvent,
 } from "react";
 import { cn } from "@/lib/cn";
-import { siteConfig } from "@/lib/config";
+import { airportNameFor } from "@/lib/config";
 import type { DestinationOption, Direction } from "@/lib/types";
 import { useI18n } from "./I18nProvider";
 
@@ -70,6 +70,11 @@ function DestinationPicker({
     setOpen(false);
   }
 
+  const optionId = (i: number) => `${id}-opt-${i}`;
+  const activeId =
+    open && shown[active] ? optionId(active) : undefined;
+  const errorId = `${id}-error`;
+
   function onKeyDown(e: KeyboardEvent<HTMLInputElement>) {
     if (e.key === "ArrowDown") {
       e.preventDefault();
@@ -102,6 +107,9 @@ function DestinationPicker({
           aria-expanded={open}
           aria-controls={`${id}-list`}
           aria-autocomplete="list"
+          aria-activedescendant={activeId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
           autoComplete="off"
           value={open && !touch ? query : (value?.name ?? "")}
           placeholder={dict.panel.destinationPlaceholder}
@@ -122,70 +130,81 @@ function DestinationPicker({
         />
       </div>
       {error && (
-        <p role="alert" className="mt-1.5 text-xs text-red-300">
+        <p id={errorId} role="alert" className="mt-1.5 text-xs text-red-300">
           {error}
         </p>
       )}
       {open && (
-        <ul
-          id={`${id}-list`}
-          role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[min(18rem,50svh)] overflow-auto overscroll-contain rounded-2xl border border-white/10 bg-navy-800/95 p-1.5 shadow-card backdrop-blur-xl"
-        >
+        <div className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-white/10 bg-navy-800/95 shadow-card backdrop-blur-xl">
           {touch && (
-            <li className="sticky top-0 z-10 -mx-1.5 -mt-1.5 mb-1 bg-navy-800 p-2">
+            <div className="border-b border-white/10 bg-navy-800 p-2">
               <input
                 type="search"
+                role="combobox"
+                aria-expanded={open}
+                aria-controls={`${id}-list`}
+                aria-autocomplete="list"
+                aria-activedescendant={activeId}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={onKeyDown}
                 placeholder={dict.panel.destinationPlaceholder}
-                aria-label={dict.panel.destinationPlaceholder}
+                aria-label={label}
                 autoComplete="off"
                 className="field !py-2.5"
               />
-            </li>
+            </div>
           )}
-          {shown.length === 0 && (
-            <li className="px-3 py-3 text-sm text-white/50">
-              {dict.panel.noResults}
-            </li>
-          )}
-          {shown.map((o, i) => (
-            <li
-              key={o.id}
-              role="option"
-              aria-selected={value?.id === o.id}
-              onMouseEnter={() => setActive(i)}
-              onMouseDown={(e) => {
-                e.preventDefault();
-                pick(o);
-              }}
-              className={cn(
-                "flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm",
-                i === active ? "bg-white/10 text-white" : "text-white/80",
-                value?.id === o.id && "text-gold",
-              )}
-            >
-              <MapPin
-                className="h-3.5 w-3.5 shrink-0 text-gold/70"
-                aria-hidden="true"
-              />
-              {o.name}
-            </li>
-          ))}
-        </ul>
+          <ul
+            id={`${id}-list`}
+            role="listbox"
+            aria-label={label}
+            className="max-h-[min(18rem,50svh)] overflow-auto overscroll-contain p-1.5"
+          >
+            {shown.length === 0 && (
+              <li role="presentation" className="px-3 py-3 text-sm text-white/60">
+                {dict.panel.noResults}
+              </li>
+            )}
+            {shown.map((o, i) => (
+              <li
+                key={o.id}
+                id={optionId(i)}
+                role="option"
+                aria-selected={i === active}
+                onMouseEnter={() => setActive(i)}
+                onMouseDown={(e) => {
+                  e.preventDefault();
+                  pick(o);
+                }}
+                className={cn(
+                  "flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm",
+                  i === active ? "bg-white/10 text-white" : "text-white/80",
+                  value?.id === o.id && "text-gold",
+                )}
+              >
+                <MapPin
+                  className="h-3.5 w-3.5 shrink-0 text-gold/70"
+                  aria-hidden="true"
+                />
+                {o.name}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   );
 }
 
 function AirportField({ label }: { label: string }) {
+  const { locale } = useI18n();
   return (
     <div>
       <span className="label">{label}</span>
       <div className="field flex items-center gap-3 !bg-white/[0.03] text-white/85">
         <Plane className="h-4 w-4 shrink-0 text-gold" aria-hidden="true" />
-        <span className="truncate">{siteConfig.airportName}</span>
+        <span className="truncate">{airportNameFor(locale)}</span>
       </div>
     </div>
   );
@@ -212,7 +231,7 @@ export default function RouteFields({
   error?: string | null;
   className?: string;
 }) {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   const fromAirport = direction === "from_airport";
 
   const picker = (label: string) => (
@@ -233,7 +252,7 @@ export default function RouteFields({
           onClick={() =>
             onDirection(fromAirport ? "to_airport" : "from_airport")
           }
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs text-white/60 transition hover:text-gold"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-white/60 transition hover:text-gold"
         >
           <ArrowLeftRight className="h-3.5 w-3.5" aria-hidden="true" />
           {dict.panel.swap}

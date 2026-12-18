@@ -37,6 +37,8 @@ export default function AccountPanel() {
   const [website, setWebsite] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [notice, setNotice] = useState<string | null>(null);
 
   async function load() {
     try {
@@ -80,10 +82,26 @@ export default function AccountPanel() {
     setState("guest");
   }
 
+  async function deleteAccount() {
+    setBusy(true);
+    try {
+      await api("/api/account/me", { method: "DELETE" });
+      setCustomer(null);
+      setBookings([]);
+      setConfirmDelete(false);
+      setNotice(t.deleted);
+      setState("guest");
+    } catch {
+      setError(t.errors.generic);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   if (state === "loading") {
     return (
       <div className="flex justify-center py-16">
-        <Loader2 className="h-6 w-6 animate-spin text-gold" />
+        <Loader2 className="h-6 w-6 animate-spin text-gold" aria-hidden="true" />
       </div>
     );
   }
@@ -97,7 +115,7 @@ export default function AccountPanel() {
             <p className="mt-1 text-sm text-white/55">{customer.email}</p>
           </div>
           <button type="button" onClick={() => void logout()} className="btn-ghost">
-            <LogOut className="h-4 w-4" /> {t.logout}
+            <LogOut className="h-4 w-4" aria-hidden="true" /> {t.logout}
           </button>
         </div>
 
@@ -114,7 +132,7 @@ export default function AccountPanel() {
                   <p className="mt-1 text-white/55">{b.date} · {b.time} · {b.vehicleName}</p>
                 </div>
                 <div className="text-right">
-                  <p className="font-display text-lg font-semibold">{formatNumber(b.price)} TL</p>
+                  <p className="font-display text-lg font-semibold">{formatNumber(b.price, locale)} TL</p>
                   <p className="text-xs text-white/60">{t.status[b.status]}</p>
                 </div>
               </li>
@@ -124,19 +142,52 @@ export default function AccountPanel() {
         <Link href={localePath(locale, "/transfer")} className="btn-gold mt-8 inline-flex">
           {dict.nav.book}
         </Link>
+
+        <div className="mt-12 border-t border-white/10 pt-6">
+          {!confirmDelete ? (
+            <button
+              type="button"
+              onClick={() => setConfirmDelete(true)}
+              className="text-sm text-red-300 underline-offset-4 hover:underline"
+            >
+              {t.deleteAccount}
+            </button>
+          ) : (
+            <div role="alertdialog" aria-labelledby="acc-delete-text" className="rounded-2xl border border-red-400/40 bg-red-500/10 p-5">
+              <p id="acc-delete-text" className="text-sm text-red-100">{t.deleteConfirm}</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => void deleteAccount()}
+                  className="btn rounded-xl bg-red-500 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600"
+                >
+                  {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+                  {t.deleteConfirmYes}
+                </button>
+                <button type="button" onClick={() => setConfirmDelete(false)} className="btn-ghost">
+                  {t.deleteCancel}
+                </button>
+              </div>
+              {error && <p role="alert" className="mt-3 text-sm text-red-200">{error}</p>}
+            </div>
+          )}
+        </div>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} className="card mx-auto w-full max-w-md p-6 sm:p-8">
-      <div className="mb-6 grid grid-cols-2 gap-2" role="tablist">
+      {notice && (
+        <p role="status" className="mb-6 rounded-xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{notice}</p>
+      )}
+      <div className="mb-6 grid grid-cols-2 gap-2" role="group" aria-label={t.title}>
         {(["login", "register"] as const).map((k) => (
           <button
             key={k}
             type="button"
-            role="tab"
-            aria-selected={tab === k}
+            aria-pressed={tab === k}
             onClick={() => {
               setTab(k);
               setError(null);
@@ -173,9 +224,11 @@ export default function AccountPanel() {
             maxLength={100}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            aria-describedby={tab === "register" ? "acc-pass-hint" : undefined}
+            aria-invalid={error ? true : undefined}
             className="field"
           />
-          {tab === "register" && <p className="mt-1 text-xs text-white/45">{t.passwordHint}</p>}
+          {tab === "register" && <p id="acc-pass-hint" className="mt-1 text-xs text-white/60">{t.passwordHint}</p>}
         </div>
         {/* Honeypot: hidden from people, bots fill it in. */}
         <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} className="absolute left-[-9999px] h-0 w-0 opacity-0" name="website" />
@@ -189,7 +242,7 @@ export default function AccountPanel() {
       </button>
 
       {tab === "register" && (
-        <p className="mt-4 text-xs leading-relaxed text-white/45">
+        <p className="mt-4 text-xs leading-relaxed text-white/60">
           {t.consent}{" "}
           <Link href={localePath(locale, "/legal/kvkk")} target="_blank" className="underline hover:text-gold">
             {dict.footer.legalLinks.kvkk}

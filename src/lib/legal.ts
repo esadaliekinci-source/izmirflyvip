@@ -64,6 +64,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
           body: [
             "Verileriniz; hizmetin sunulması için gerekli olduğu ölçüde transferi gerçekleştiren sürücü ve operasyon ekibimize, yetkili kamu kurum ve kuruluşlarına, mali müşavir ve hukuk danışmanlarımıza aktarılabilir.",
             "Web sitesi ve veritabanı hizmetleri, yurt dışında sunucuları bulunan hizmet sağlayıcılar (barındırma ve veritabanı altyapısı) aracılığıyla verilmektedir. WhatsApp ile mesaj gönderdiğinizde mesajınız WhatsApp (Meta) altyapısından geçer; bu aktarım sizin kendi tercihinizle başlatılır. Yurt dışına aktarım, KVKK m.9 ve ilgili mevzuatta öngörülen şartlara uygun olarak yapılır.",
+            "Site, barındırma ve performans ölçümü için Vercel Inc. (ABD) altyapısını kullanır; bu kapsamda IP adresi, tarayıcı bilgisi ve sayfa istekleri gibi teknik veriler Vercel sunucularında işlenir.",
             "Kişisel verileriniz satılmaz ve pazarlama amacıyla üçüncü kişilerle paylaşılmaz.",
           ],
         },
@@ -150,6 +151,7 @@ function tr(): Record<LegalSlug, LegalDoc> {
           body: [
             "Sitemiz yalnızca site işleyişi için zorunlu olan teknolojileri kullanır: giriş yaptığınızda oluşan oturum çerezi (müşteri hesabı için 30 gün, yönetici için 12 saat geçerlidir) ve rezervasyon sihirbazında seçimlerinizin sayfalar arasında korunmasını sağlayan, tarayıcınızı kapattığınızda silinen geçici oturum verisi.",
             "Analiz, reklam veya takip amaçlı çerez kullanılmaz; bu nedenle ayrıca bir çerez onay bandı gösterilmez. İleride bu tür bir araç eklenirse bu politika güncellenir ve gerekli onay alınır.",
+            "Sitenin hızını ölçmek için Vercel Speed Insights kullanılır. Bu araç çerez kullanmaz ve sizi tanımlamaz; yalnızca sayfa adresi, cihaz türü ve yükleme süreleri gibi anonim performans ölçümlerini Vercel Inc. (ABD) sunucularına gönderir.",
           ],
         },
         {
@@ -285,6 +287,7 @@ function en(): Record<LegalSlug, LegalDoc> {
           body: [
             "Data may be shared, as far as needed to provide the service, with the driver and operations team, competent authorities, and our accountants and legal advisers.",
             "The website and database are provided through hosting and database providers whose servers are located abroad. If you contact us via WhatsApp, your message passes through WhatsApp (Meta) infrastructure at your own choice. Transfers abroad are made in line with KVKK Art. 9 and related regulations.",
+            "The Site uses Vercel Inc. (USA) for hosting and performance measurement; technical data such as IP address, browser details and page requests are processed on Vercel servers.",
             "We do not sell your data or share it with third parties for marketing.",
           ],
         },
@@ -365,6 +368,7 @@ function en(): Record<LegalSlug, LegalDoc> {
           body: [
             "Only what is strictly necessary: a login session cookie (created only after you sign in; valid for 30 days for customers and 12 hours for administrators) and temporary session data that keeps your choices in the booking wizard between pages and is erased when you close the browser.",
             "We use no analytics, advertising or tracking cookies, so no cookie banner is shown. If this changes, this policy will be updated and consent obtained.",
+            "We use Vercel Speed Insights to measure how fast the Site loads. It sets no cookies and does not identify you; it only sends anonymous performance measurements (page address, device type, load times) to Vercel Inc. (USA).",
           ],
         },
         {
@@ -502,6 +506,7 @@ function de(): Record<LegalSlug, LegalDoc> {
           body: [
             "Ihre Daten können, soweit für die Erbringung der Dienstleistung erforderlich, an unser Fahrer- und Operationsteam, an zuständige Behörden sowie an unsere Steuerberater und Rechtsberater weitergegeben werden.",
             "Website- und Datenbankdienste werden über Dienstleister (Hosting- und Datenbankinfrastruktur) mit Servern im Ausland bereitgestellt. Wenn Sie uns über WhatsApp schreiben, wird Ihre Nachricht auf Ihre eigene Wahl über die WhatsApp-(Meta-)Infrastruktur übermittelt. Übermittlungen ins Ausland erfolgen nach Maßgabe von KVKK Art. 9 und den einschlägigen Vorschriften.",
+            "Für Hosting und Leistungsmessung nutzt die Website Vercel Inc. (USA); dabei werden technische Daten wie IP-Adresse, Browserangaben und Seitenaufrufe auf Servern von Vercel verarbeitet.",
             "Ihre personenbezogenen Daten werden nicht verkauft und nicht zu Marketingzwecken an Dritte weitergegeben.",
           ],
         },
@@ -589,6 +594,7 @@ function de(): Record<LegalSlug, LegalDoc> {
           body: [
             "Nur technisch notwendige Technologien: ein Sitzungscookie für die Anmeldung von Website-Administratoren (nur für Administratoren und nur nach der Anmeldung) sowie temporäre Sitzungsdaten, die Ihre Auswahl im Buchungsassistenten zwischen den Seiten erhalten und beim Schließen des Browsers gelöscht werden.",
             "Es werden keine Analyse-, Werbe- oder Tracking-Cookies verwendet; daher wird kein Cookie-Zustimmungsbanner angezeigt. Sollten künftig solche Tools eingesetzt werden, wird diese Richtlinie aktualisiert und die erforderliche Einwilligung eingeholt.",
+            "Zur Messung der Ladegeschwindigkeit nutzen wir Vercel Speed Insights. Dieses Tool setzt keine Cookies und identifiziert Sie nicht; es übermittelt nur anonyme Leistungsdaten (Seitenadresse, Gerätetyp, Ladezeiten) an Vercel Inc. (USA).",
           ],
         },
         {
@@ -719,6 +725,7 @@ function ru(): Record<LegalSlug, LegalDoc> {
           body: [
             "Ваши данные могут передаваться в объёме, необходимом для оказания услуги, нашей команде водителей и операционному персоналу, уполномоченным государственным органам, а также нашим бухгалтерам и юристам.",
             "Услуги сайта и базы данных предоставляются через поставщиков услуг (хостинг и инфраструктура базы данных), серверы которых находятся за рубежом. Если вы направляете нам сообщение через WhatsApp, оно проходит через инфраструктуру WhatsApp (Meta) по вашему собственному выбору. Передача за рубеж осуществляется в соответствии со ст. 9 KVKK и применимыми нормами.",
+            "Для хостинга и измерения производительности сайт использует инфраструктуру Vercel Inc. (США); при этом технические данные, такие как IP-адрес, сведения о браузере и запросы страниц, обрабатываются на серверах Vercel.",
             "Ваши персональные данные не продаются и не передаются третьим лицам в маркетинговых целях.",
           ],
         },
@@ -806,6 +813,7 @@ function ru(): Record<LegalSlug, LegalDoc> {
           body: [
             "Только строго необходимые технологии: сессионный cookie для входа администраторов сайта (создаётся только для администраторов и только после входа) и временные сессионные данные, которые сохраняют ваш выбор в мастере бронирования между страницами и удаляются при закрытии браузера.",
             "Аналитические, рекламные и отслеживающие cookie не используются, поэтому баннер согласия на cookie не показывается. Если такие инструменты появятся, эта политика будет обновлена и будет получено необходимое согласие.",
+            "Для измерения скорости загрузки сайта используется Vercel Speed Insights. Этот инструмент не использует cookie и не идентифицирует вас; он передаёт только анонимные данные о производительности (адрес страницы, тип устройства, время загрузки) компании Vercel Inc. (США).",
           ],
         },
         {

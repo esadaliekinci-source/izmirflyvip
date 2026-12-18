@@ -48,7 +48,7 @@ export const tr = {
     prices: "Fiyatlar",
     account: "Hesabım",
     login: "Giriş / Kayıt",
-    home: "Anasayfa",
+    home: "Ana Sayfa",
     transfer: "Transfer",
     vehicles: "Araçlar",
     about: "Hakkımızda",
@@ -140,6 +140,9 @@ export const tr = {
   vehicle: {
     passengers: "Yolcu",
     luggage: "Bavul",
+    /** Plural forms by Intl.PluralRules category (one/few/many/other). */
+    passengersCount: { other: "Yolcu" } as Record<string, string>,
+    luggageCount: { other: "Bavul" } as Record<string, string>,
     features: ["Klimalı araç", "Profesyonel şoför", "Net fiyat"],
   },
   booking: {
@@ -196,16 +199,16 @@ export const tr = {
     howSubtitle: "Dört kolay adımda rezervasyonunuz hazır.",
     steps: [
       {
-        title: "Güzergahını seç",
+        title: "Güzergahınızı seçin",
         text: "Havalimanı ile gideceğiniz veya geldiğiniz bölgeyi seçin.",
       },
-      { title: "Aracını seç", text: "Yolcu sayınıza uygun aracı belirleyin." },
+      { title: "Aracınızı seçin", text: "Yolcu sayınıza uygun aracı belirleyin." },
       {
-        title: "Fiyatını gör",
+        title: "Fiyatınızı görün",
         text: "Güzergaha özel sabit ve net fiyatı görün.",
       },
       {
-        title: "Rezervasyonunu yap",
+        title: "Rezervasyonunuzu yapın",
         text: "Bilgilerinizi girin, talebiniz WhatsApp ile bize ulaşsın.",
       },
     ],
@@ -334,6 +337,7 @@ export const tr = {
     empty: "Sonuç yok.",
   },
   currency: {
+    label: "Para birimi",
     note: "Dövizli tutarlar yaklaşık değerdir. Geçerli fiyat Türk Lirası (TL) cinsindendir.",
   },
   account: {
@@ -350,6 +354,11 @@ export const tr = {
     working: "Bekleyin…",
     welcome: "Hoş geldiniz, {name}",
     logout: "Çıkış yap",
+    deleteAccount: "Hesabımı sil",
+    deleteConfirm: "Hesabınız ve yorumlarınız kalıcı olarak silinecek. Rezervasyon kayıtları yalnızca yasal saklama süresi boyunca tutulur. Emin misiniz?",
+    deleteConfirmYes: "Evet, hesabımı sil",
+    deleteCancel: "Vazgeç",
+    deleted: "Hesabınız silindi.",
     myBookings: "Rezervasyonlarım",
     noBookings: "Henüz hesabınıza bağlı rezervasyon yok.",
     consent: "Hesap oluşturarak KVKK Aydınlatma Metni'ni ve Gizlilik Politikası'nı okuduğunuzu kabul edersiniz.",
@@ -411,7 +420,7 @@ export const tr = {
   notFound: {
     title: "Sayfa bulunamadı",
     text: "Aradığınız sayfa taşınmış ya da hiç var olmamış olabilir.",
-    home: "Anasayfaya dön",
+    home: "Ana Sayfaya dön",
   },
 };
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 const ROUTE = "M96 246 C 210 70, 310 290, 410 150 S 520 78, 548 92";
 
@@ -36,7 +36,7 @@ export default function RouteIllustration({
         <rect width="640" height="320" rx="28" fill="url(#route-grid)" />
 
         <path d={ROUTE} stroke="#000" strokeOpacity="0.4" strokeWidth="11" fill="none" strokeLinecap="round" />
-        <motion.path
+        <m.path
           d={ROUTE}
           stroke="url(#route-gold)"
           strokeWidth="5"

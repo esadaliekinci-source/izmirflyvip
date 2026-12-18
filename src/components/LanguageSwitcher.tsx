@@ -134,7 +134,7 @@ export default function LanguageSwitcher({
                 : "border-white/15 text-white/70 hover:bg-white/10",
             )}
           >
-            {LOCALE_LABELS[l]}
+            <span lang={l}>{LOCALE_LABELS[l]}</span>
           </Link>
         ))}
       </div>
@@ -159,7 +159,7 @@ export default function LanguageSwitcher({
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls="language-switcher-menu"
-        aria-label={dict.nav.language}
+        aria-label={`${locale.toUpperCase()}, ${dict.nav.language}`}
         className="flex h-10 items-center gap-2 rounded-xl border border-white/15 px-3 text-sm font-medium text-white/80 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
       >
         <Globe className="h-4 w-4 text-gold" aria-hidden="true" />
@@ -199,7 +199,7 @@ export default function LanguageSwitcher({
                   index === activeIndex && "bg-white/5",
                 )}
               >
-                {LOCALE_LABELS[l]}
+                <span lang={l}>{LOCALE_LABELS[l]}</span>
                 {l === locale && (
                   <Check className="h-4 w-4 text-gold" aria-hidden="true" />
                 )}

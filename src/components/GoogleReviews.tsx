@@ -1,14 +1,14 @@
 import { Star } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n";
 import { fmt } from "@/lib/i18n";
-import type { Locale } from "@/lib/i18n/config";
+import { LOCALE_LABELS, type Locale } from "@/lib/i18n/config";
 import {
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
   GOOGLE_REVIEWS_URL,
   latestReviews,
   maskName,
-  relativeReviewDate,
+  reviewDateLabel,
 } from "@/lib/reviews";
 
 function Stars({ rating, label }: { rating: number; label: string }) {
@@ -22,7 +22,7 @@ function Stars({ rating, label }: { rating: number; label: string }) {
         <Star
           key={n}
           aria-hidden="true"
-          className={`h-4 w-4 ${n <= rating ? "fill-current" : "text-white/20"}`}
+          className={`h-4 w-4 ${n <= rating ? "fill-current" : "text-white/45"}`}
         />
       ))}
     </div>
@@ -80,14 +80,17 @@ export default function GoogleReviews({
                 aria-hidden="true"
                 className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold/15 font-display text-lg font-semibold text-gold"
               >
-                {review.name.charAt(0).toUpperCase()}
+                {review.name.charAt(0).toLocaleUpperCase("tr")}
               </span>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold">
                   {maskName(review.name)}
                 </p>
                 <p className="text-xs text-white/60">
-                  {relativeReviewDate(review.daysAgo, locale)}
+                  {reviewDateLabel(review.date, locale)}
+                  {review.lang !== locale && (
+                    <span lang={review.lang}> · {LOCALE_LABELS[review.lang]}</span>
+                  )}
                 </p>
               </div>
             </div>

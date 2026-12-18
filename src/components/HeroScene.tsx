@@ -1,6 +1,5 @@
-import dynamic from "next/dynamic";
-
-const HeroCar = dynamic(() => import("./HeroCar"));
+// Imported directly (not lazy-loaded) so the hero image is in the first render, not a later chunk.
+import HeroCar from "./HeroCar";
 
 /** Decorative hero background: glow, skyline, a gently floating car on a moving road. Pure CSS/SVG. */
 export default function HeroScene() {

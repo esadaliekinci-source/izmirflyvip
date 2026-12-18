@@ -1,5 +1,5 @@
 import type { Direction, QuoteVehicle } from "./types";
-import { siteConfig } from "./config";
+import { airportNameFor } from "./config";
 import {
   formatNumber as formatNumberLocale,
   formatPrice as formatPriceLocale,
@@ -38,10 +38,12 @@ export function evaluateVehicles(
 export function routeLabels(
   direction: Direction,
   destinationName: string,
+  locale: Locale = "tr",
 ): { from: string; to: string } {
+  const airport = airportNameFor(locale);
   return direction === "from_airport"
-    ? { from: siteConfig.airportName, to: destinationName }
-    : { from: destinationName, to: siteConfig.airportName };
+    ? { from: airport, to: destinationName }
+    : { from: destinationName, to: airport };
 }
 
 export const formatNumber = (n: number, locale: Locale = "tr") =>

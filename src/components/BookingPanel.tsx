@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -79,7 +79,7 @@ export default function BookingPanel({
   }
 
   return (
-    <motion.form
+    <m.form
       onSubmit={submit}
       noValidate
       initial={{ y: 24 }}
@@ -133,6 +133,6 @@ export default function BookingPanel({
           {error.message}
         </p>
       )}
-    </motion.form>
+    </m.form>
   );
 }

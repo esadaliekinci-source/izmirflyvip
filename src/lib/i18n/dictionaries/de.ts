@@ -146,6 +146,8 @@ export const de: Dictionary = {
   vehicle: {
     passengers: "Personen",
     luggage: "Koffer",
+    passengersCount: { one: "Person", other: "Personen" },
+    luggageCount: { one: "Koffer", other: "Koffer" },
     features: ["Klimatisiert", "Professioneller Fahrer", "Klarer Preis"],
   },
   booking: {
@@ -342,6 +344,7 @@ export const de: Dictionary = {
     empty: "Keine Ergebnisse.",
   },
   currency: {
+    label: "Währung",
     note: "Beträge in anderen Währungen sind Richtwerte. Der feste Preis gilt in türkischen Lira (TL).",
   },
   account: {
@@ -358,6 +361,11 @@ export const de: Dictionary = {
     working: "Bitte warten…",
     welcome: "Willkommen, {name}",
     logout: "Abmelden",
+    deleteAccount: "Mein Konto löschen",
+    deleteConfirm: "Ihr Konto und Ihre Bewertungen werden dauerhaft gelöscht. Buchungsdaten werden nur für die gesetzliche Aufbewahrungsfrist gespeichert. Sind Sie sicher?",
+    deleteConfirmYes: "Ja, Konto löschen",
+    deleteCancel: "Abbrechen",
+    deleted: "Ihr Konto wurde gelöscht.",
     myBookings: "Meine Buchungen",
     noBookings: "Noch keine Buchungen mit Ihrem Konto verknüpft.",
     consent: "Mit der Kontoerstellung bestätigen Sie, dass Sie den KVKK-Datenschutzhinweis und die Datenschutzerklärung gelesen haben.",

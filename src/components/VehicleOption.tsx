@@ -1,6 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { countLabel } from "@/lib/plural";
+import { m } from "framer-motion";
 import { Check, Luggage, MessageCircle, Users } from "lucide-react";
 import dynamic from "next/dynamic";
 import Image from "next/image";
@@ -31,7 +32,7 @@ export default function VehicleOption({
   const available = vehicle.available;
 
   return (
-    <motion.div
+    <m.div
       whileHover={available ? { y: -4 } : undefined}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
       className={cn(
@@ -69,11 +70,11 @@ export default function VehicleOption({
           <div className="mt-2.5 flex flex-wrap gap-2 text-sm text-white/75">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
               <Users className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              {vehicle.capacity} {dict.vehicle.passengers}
+              {countLabel(vehicle.capacity, dict.vehicle.passengersCount, locale)}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1">
               <Luggage className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-              {vehicle.luggageCapacity} {dict.vehicle.luggage}
+              {countLabel(vehicle.luggageCapacity, dict.vehicle.luggageCount, locale)}
             </span>
           </div>
           {!available && (
@@ -127,6 +128,6 @@ export default function VehicleOption({
           )}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   );
 }

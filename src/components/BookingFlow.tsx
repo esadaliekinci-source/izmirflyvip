@@ -180,7 +180,7 @@ export default function BookingFlow() {
     quote?.vehicles.find((v) => v.id === draft.vehicleId && v.price !== null) ??
     null;
   const labels = quote
-    ? routeLabels(quote.direction, quote.destination.name)
+    ? routeLabels(quote.direction, quote.destination.name, locale)
     : null;
 
   useEffect(() => {
@@ -191,7 +191,7 @@ export default function BookingFlow() {
     );
     if (d.quote && v) {
       const passengers = Math.min(d.passengers ?? 1, v.capacity);
-      const l = routeLabels(d.quote.direction, d.quote.destination.name);
+      const l = routeLabels(d.quote.direction, d.quote.destination.name, locale);
       setForm({
         ...EMPTY,
         pickup: l.from,

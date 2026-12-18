@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
@@ -208,7 +208,7 @@ export default function TransferWizard({
 
   const selected =
     quote?.vehicles.find((v) => v.id === vehicleId && v.price !== null) ?? null;
-  const labels = destination ? routeLabels(direction, destination.name) : null;
+  const labels = destination ? routeLabels(direction, destination.name, locale) : null;
   const askHref = (vehicleName: string) =>
     whatsappUrl(
       siteConfig.whatsappNumber,
@@ -245,7 +245,7 @@ export default function TransferWizard({
       <StepProgress current={step} labels={dict.wizard.steps} />
 
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={loading ? "loading" : step}
           initial={{ x: 20 }}
           animate={{ x: 0 }}
@@ -463,7 +463,7 @@ export default function TransferWizard({
                 )}
             </>
           )}
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </div>
   );

@@ -1,5 +1,6 @@
 "use client";
 
+import { countLabel } from "@/lib/plural";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,12 +58,12 @@ export default function PriceTable({
                 return (
                   <div key={v.id} className="flex items-baseline justify-between gap-3">
                     <dt className="text-white/70">
-                      {v.name} <span className="text-xs text-white/40">≤ {v.capacity}</span>
+                      {v.name} <span className="text-xs text-white/60">≤ {v.capacity}</span>
                     </dt>
                     <dd className="text-right">
                       {price ? (
                         <>
-                          <span className="font-display text-lg font-semibold text-gold">{formatNumber(price)} TL</span>
+                          <span className="font-display text-lg font-semibold text-gold">{formatNumber(price, locale)} TL</span>
                           {approx.length > 0 && <span className="block text-xs text-white/50">≈ {approx.join(" · ")}</span>}
                         </>
                       ) : (
@@ -86,8 +87,8 @@ export default function PriceTable({
               {vehicles.map((v) => (
                 <th key={v.id} className="p-4 font-semibold">
                   {v.name}
-                  <span className="block text-[11px] font-normal normal-case text-white/40">
-                    ≤ {v.capacity} {dict.vehicle.passengers}
+                  <span className="block text-[11px] font-normal normal-case text-white/60">
+                    ≤ {countLabel(v.capacity, dict.vehicle.passengersCount, locale)}
                   </span>
                 </th>
               ))}
@@ -105,7 +106,7 @@ export default function PriceTable({
                     <td key={v.id} className="p-4">
                       {price ? (
                         <>
-                          <span className="font-display text-lg font-semibold text-gold">{formatNumber(price)} TL</span>
+                          <span className="font-display text-lg font-semibold text-gold">{formatNumber(price, locale)} TL</span>
                           {approx.length > 0 && <span className="block text-xs text-white/50">≈ {approx.join(" · ")}</span>}
                         </>
                       ) : (
@@ -133,7 +134,7 @@ export default function PriceTable({
 
       <p className="mt-4 text-sm text-white/55">{dict.prices.note}</p>
       {locale !== "tr" && (
-        <p className="mt-1 text-xs text-white/40">
+        <p className="mt-1 text-xs text-white/60">
           {dict.currency.note}{" "}
           <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer" className="underline hover:text-gold">
             Rates by Exchange Rate API

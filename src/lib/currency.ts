@@ -14,7 +14,7 @@ const SHOWN: Record<Locale, Currency[]> = {
   ru: ["RUB", "USD", "EUR"],
 };
 
-const INTL: Record<Locale, string> = { tr: "tr-TR", en: "en-GB", de: "de-DE", ru: "ru-RU" };
+const INTL: Record<Locale, string> = { tr: "tr-TR", en: "en-US", de: "de-DE", ru: "ru-RU" };
 
 /** What the visitor picked in the currency button: a currency, "TRY" (TL only), or null = the language's default. */
 export type CurrencyChoice = Currency | "TRY" | null;

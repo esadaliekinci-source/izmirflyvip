@@ -20,7 +20,7 @@ import PopularRoutes from "@/components/PopularRoutes";
 import Reveal from "@/components/Reveal";
 import SectionHeader from "@/components/SectionHeader";
 import VehicleShowcase from "@/components/VehicleShowcase";
-import { siteConfig } from "@/lib/config";
+import { airportNameFor, siteConfig } from "@/lib/config";
 import { getDictionary } from "@/lib/i18n";
 import { localePath } from "@/lib/i18n/config";
 import { pageMetadata, resolveLocale, type LocaleParams } from "@/lib/seo";
@@ -203,7 +203,7 @@ export default async function HomePage({ params }: LocaleParams) {
           <Reveal delay={0.1}>
             <div className="card overflow-hidden p-2">
               <RouteIllustration
-                from={siteConfig.airportName}
+                from={airportNameFor(locale)}
                 to="Çeşme"
                 badge={dict.home.fixedBadge}
               />
@@ -250,9 +250,11 @@ export default async function HomePage({ params }: LocaleParams) {
       </section>
 
       {/* CUSTOMER REVIEWS (signed-in customers, approved by the owner) */}
-      <section className="container-x py-14 sm:py-24">
-        <SectionHeader title={dict.reviews.title} subtitle={dict.reviews.subtitle} />
-        <div className="mt-8 sm:mt-12">
+      <section className={reviews.length > 0 ? "container-x py-14 sm:py-24" : "container-x pb-14 sm:pb-24"}>
+        {reviews.length > 0 && (
+          <SectionHeader title={dict.reviews.title} subtitle={dict.reviews.subtitle} />
+        )}
+        <div className={reviews.length > 0 ? "mt-8 sm:mt-12" : undefined}>
           <Reviews reviews={reviews} />
         </div>
       </section>

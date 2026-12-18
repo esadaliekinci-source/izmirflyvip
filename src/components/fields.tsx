@@ -86,14 +86,15 @@ export function PassengerStepper({
     "flex h-9 w-9 items-center justify-center rounded-xl bg-white/10 text-white transition hover:bg-gold hover:text-ink active:scale-95 disabled:opacity-40";
 
   return (
-    <div className="min-w-0">
-      <label htmlFor={id} className="label">
+    <div className="min-w-0" role="group" aria-labelledby={`${id}-label`}>
+      <span id={`${id}-label`} className="label">
         {label}
-      </label>
-      <div className="flex items-center gap-2 rounded-2xl border border-white/10 bg-white/[0.06] px-2 py-[7px]">
+      </span>
+      <div className="flex items-center gap-2 rounded-2xl border border-white/35 bg-white/[0.06] px-2 py-[7px]">
         <Users className="ml-2 h-4 w-4 text-gold" aria-hidden="true" />
         <span
           id={id}
+          aria-labelledby={`${id}-label ${id}`}
           className="flex-1 text-center text-[15px] font-semibold tabular-nums"
           aria-live="polite"
         >
@@ -102,7 +103,7 @@ export function PassengerStepper({
         <button
           type="button"
           className={step}
-          aria-label={dict.panel.decrease}
+          aria-label={`${dict.panel.decrease}: ${label}`}
           disabled={value <= 1}
           onClick={() => onChange(Math.max(1, value - 1))}
         >
@@ -111,7 +112,7 @@ export function PassengerStepper({
         <button
           type="button"
           className={step}
-          aria-label={dict.panel.increase}
+          aria-label={`${dict.panel.increase}: ${label}`}
           disabled={value >= 50}
           onClick={() => onChange(Math.min(50, value + 1))}
         >

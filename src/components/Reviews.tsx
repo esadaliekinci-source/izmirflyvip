@@ -13,9 +13,9 @@ export type PublicReview = { id: string; authorName: string; rating: number; tex
 
 function Stars({ value, size = "h-4 w-4" }: { value: number; size?: string }) {
   return (
-    <span className="inline-flex" aria-label={`${value} / 5`}>
+    <span className="inline-flex" role="img" aria-label={`${value} / 5`}>
       {[1, 2, 3, 4, 5].map((n) => (
-        <Star key={n} className={cn(size, n <= value ? "fill-gold text-gold" : "text-white/25")} />
+        <Star key={n} aria-hidden="true" className={cn(size, n <= value ? "fill-gold text-gold" : "text-white/45")} />
       ))}
     </span>
   );
@@ -41,6 +41,10 @@ export default function Reviews({ reviews }: { reviews: PublicReview[] }) {
 
   async function submit(e: FormEvent) {
     e.preventDefault();
+    if (rating === 0) {
+      setError(t.errors.invalid_request);
+      return;
+    }
     setBusy(true);
     setError(null);
     try {
@@ -70,9 +74,7 @@ export default function Reviews({ reviews }: { reviews: PublicReview[] }) {
         </p>
       )}
 
-      {reviews.length === 0 ? (
-        <p className="text-center text-white/60">{t.empty}</p>
-      ) : (
+      {reviews.length > 0 && (
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {reviews.map((r) => (
             <figure key={r.id} className="card p-6">
@@ -89,7 +91,10 @@ export default function Reviews({ reviews }: { reviews: PublicReview[] }) {
       <div className="card mx-auto mt-10 max-w-xl p-6 sm:p-8">
         <h3 className="font-display text-xl font-semibold">{t.write}</h3>
         {loggedIn === null ? (
-          <div className="flex justify-center py-6"><Loader2 className="h-5 w-5 animate-spin text-gold" /></div>
+            <div role="status" className="flex justify-center py-6">
+            <Loader2 className="h-5 w-5 animate-spin text-gold" aria-hidden="true" />
+            <span className="sr-only">{t.sending}</span>
+          </div>
         ) : !loggedIn ? (
           <>
             <p className="mt-2 text-sm text-white/60">{t.loginPrompt}</p>
@@ -99,24 +104,25 @@ export default function Reviews({ reviews }: { reviews: PublicReview[] }) {
           <p role="status" className="mt-3 rounded-xl bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">{t.thanks}</p>
         ) : (
           <form onSubmit={submit} className="mt-4 space-y-4">
-            <div>
-              <span className="label">{t.ratingLabel}</span>
-              <div className="flex gap-1" role="radiogroup" aria-label={t.ratingLabel}>
+            <fieldset>
+              <legend className="label">{t.ratingLabel}</legend>
+              <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    role="radio"
-                    aria-checked={rating === n}
-                    aria-label={`${n}`}
-                    onClick={() => setRating(n)}
-                    className="rounded-lg p-1 transition hover:scale-110"
-                  >
-                    <Star className={cn("h-7 w-7", n <= rating ? "fill-gold text-gold" : "text-white/30")} />
-                  </button>
+                  <label key={n} className="cursor-pointer rounded-lg p-1 transition hover:scale-110 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold">
+                    <input
+                      type="radio"
+                      name="rv-rating"
+                      value={n}
+                      checked={rating === n}
+                      onChange={() => setRating(n)}
+                      className="sr-only"
+                    />
+                    <span className="sr-only">{`${n} / 5`}</span>
+                    <Star aria-hidden="true" className={cn("h-7 w-7", n <= rating ? "fill-gold text-gold" : "text-white/45")} />
+                  </label>
                 ))}
               </div>
-            </div>
+            </fieldset>
             <div>
               <label htmlFor="rv-text" className="label">{t.textLabel}</label>
               <textarea
@@ -133,8 +139,8 @@ export default function Reviews({ reviews }: { reviews: PublicReview[] }) {
             </div>
             <input tabIndex={-1} autoComplete="off" aria-hidden="true" value={website} onChange={(e) => setWebsite(e.target.value)} className="absolute left-[-9999px] h-0 w-0 opacity-0" name="website" />
             {error && <p role="alert" className="rounded-xl bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>}
-            <button type="submit" disabled={busy || rating === 0} className="btn-gold w-full sm:w-auto">
-              {busy && <Loader2 className="h-4 w-4 animate-spin" />}
+            <button type="submit" disabled={busy} className="btn-gold w-full sm:w-auto">
+              {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {busy ? t.sending : t.submit}
             </button>
           </form>

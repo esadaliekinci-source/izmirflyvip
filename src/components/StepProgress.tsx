@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { Check } from "lucide-react";
 import { Fragment } from "react";
 import { cn } from "@/lib/cn";
@@ -26,7 +26,7 @@ export default function StepProgress({
           return (
             <Fragment key={label}>
               <li className="flex flex-col items-center gap-1.5">
-                <motion.span
+                <m.span
                   initial={false}
                   animate={{ scale: active ? 1.08 : 1 }}
                   className={cn(
@@ -38,7 +38,7 @@ export default function StepProgress({
                   aria-current={active ? "step" : undefined}
                 >
                   {done ? <Check className="h-4 w-4" aria-hidden="true" /> : n}
-                </motion.span>
+                </m.span>
                 <span
                   className={cn(
                     "hidden text-xs sm:block",
@@ -53,7 +53,7 @@ export default function StepProgress({
                   aria-hidden="true"
                   className="relative mx-1.5 h-0.5 flex-1 rounded bg-white/10 sm:mb-6"
                 >
-                  <motion.span
+                  <m.span
                     className="absolute inset-y-0 left-0 rounded bg-gold"
                     initial={false}
                     animate={{ width: current > n ? "100%" : "0%" }}

@@ -3,7 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { saveDraft } from "@/lib/draft";
-import { siteConfig } from "@/lib/config";
+import { airportNameFor } from "@/lib/config";
 import { localePath } from "@/lib/i18n/config";
 import type { DestinationOption } from "@/lib/types";
 import { useI18n } from "./I18nProvider";
@@ -40,7 +40,7 @@ export default function PopularRoutes({
           >
             <span className="min-w-0">
               <span className="block truncate text-sm text-white/50">
-                {siteConfig.airportName}
+                {airportNameFor(locale)}
               </span>
               <span className="mt-1 flex items-center gap-2 font-display text-xl">
                 <ArrowRight

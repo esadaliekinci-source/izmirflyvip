@@ -143,6 +143,8 @@ export const en: Dictionary = {
   vehicle: {
     passengers: "Passengers",
     luggage: "Bags",
+    passengersCount: { one: "Passenger", other: "Passengers" },
+    luggageCount: { one: "Bag", other: "Bags" },
     features: ["Air-conditioned", "Professional driver", "Clear price"],
   },
   booking: {
@@ -338,6 +340,7 @@ export const en: Dictionary = {
     empty: "No results.",
   },
   currency: {
+    label: "Currency",
     note: "Amounts in other currencies are approximate. The fixed price is in Turkish Lira (TL).",
   },
   account: {
@@ -354,6 +357,11 @@ export const en: Dictionary = {
     working: "Please wait…",
     welcome: "Welcome, {name}",
     logout: "Sign out",
+    deleteAccount: "Delete my account",
+    deleteConfirm: "Your account and reviews will be deleted permanently. Booking records are kept only for the legal retention period. Are you sure?",
+    deleteConfirmYes: "Yes, delete my account",
+    deleteCancel: "Cancel",
+    deleted: "Your account has been deleted.",
     myBookings: "My bookings",
     noBookings: "No bookings linked to your account yet.",
     consent: "By creating an account you confirm you have read the Personal Data Notice (KVKK) and the Privacy Policy.",

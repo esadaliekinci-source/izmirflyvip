@@ -27,7 +27,7 @@ export default function WhatsAppFab({ label }: { label: string }) {
         rel="noopener noreferrer"
         aria-label={label}
         onClick={() => trackWhatsapp({ locale, source: "fab" })}
-        className={`${base} bg-[#25D366]`}
+        className={`${base} bg-[#25D366] !text-[#0b1a12]`}
       >
         <MessageCircle className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden="true" />
       </a>

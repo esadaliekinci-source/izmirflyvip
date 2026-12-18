@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { cn } from "@/lib/cn";
@@ -33,7 +33,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
             </h2>
             <AnimatePresence initial={false}>
               {isOpen && (
-                <motion.div
+                <m.div
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
@@ -43,7 +43,7 @@ export default function Faq({ items }: { items: { q: string; a: string }[] }) {
                   <p className="px-5 pb-6 leading-relaxed text-white/70 sm:px-6">
                     {item.a}
                   </p>
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

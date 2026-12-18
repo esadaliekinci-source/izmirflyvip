@@ -50,7 +50,7 @@ export default function Footer({
                     : "border-white/10 text-white/60 hover:border-white/30 hover:text-white"
                 }`}
               >
-                {LOCALE_LABELS[l]}
+                <span lang={l}>{LOCALE_LABELS[l]}</span>
               </Link>
             ))}
           </div>

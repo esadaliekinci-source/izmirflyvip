@@ -8,8 +8,8 @@ import { getRates } from "@/lib/settings";
 import { I18nProvider } from "@/components/I18nProvider";
 import WhatsAppFab from "@/components/WhatsAppFab";
 import QuickEditHotkey from "@/components/QuickEditHotkey";
-import VercelAnalytics from "@/components/VercelAnalytics";
 import VercelSpeedInsights from "@/components/VercelSpeedInsights";
+import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/lib/config";
 import { getDictionary } from "@/lib/i18n";
 import { LOCALES } from "@/lib/i18n/config";
@@ -21,10 +21,13 @@ const sans = Inter({
   variable: "--font-sans",
   display: "swap",
 });
+// Headings only: not preloaded, so it never competes with the hero image and body font.
+// The browser fetches just the subset a page needs (unicode-range), e.g. Cyrillic only on /ru.
 const display = Playfair_Display({
   subsets: ["latin", "latin-ext", "cyrillic"],
   variable: "--font-display",
   display: "swap",
+  preload: false,
 });
 
 export const dynamicParams = false;
@@ -81,13 +84,14 @@ export default async function LocaleLayout({
         <GoldRainBackground />
         <div className="relative z-10">
           <I18nProvider locale={locale} dict={dict} rates={rates}>
-            <Header />
-            <main id="main">{children}</main>
-            <Footer locale={locale} dict={dict} />
-            <WhatsAppFab label={dict.contact.whatsapp} />
-            <QuickEditHotkey />
+            <MotionProvider>
+              <Header />
+              <main id="main">{children}</main>
+              <Footer locale={locale} dict={dict} />
+              <WhatsAppFab label={dict.contact.whatsapp} />
+              <QuickEditHotkey />
+            </MotionProvider>
           </I18nProvider>
-          <VercelAnalytics />
           <VercelSpeedInsights />
         </div>
       </body>

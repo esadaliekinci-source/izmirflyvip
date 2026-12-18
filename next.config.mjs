@@ -53,6 +53,12 @@ const nextConfig = {
             { source: "/bg/:path*", headers: longCache },
             { source: "/vehicles/:path*", headers: longCache },
             {
+              source: "/og.jpg",
+              headers: [
+                { key: "Cache-Control", value: "public, max-age=604800" },
+              ],
+            },
+            {
               source: "/logo.png",
               headers: [
                 { key: "Cache-Control", value: "public, max-age=86400" },

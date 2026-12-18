@@ -72,7 +72,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
     @apply btn border border-white/15 text-white hover:bg-white/10;
   }
   .field {
-    @apply w-full rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 text-[16px] text-white sm:py-3.5 sm:text-[15px] outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
+    @apply w-full rounded-2xl border border-white/35 bg-white/[0.06] px-4 py-3 text-[16px] text-white sm:py-3.5 sm:text-[15px] outline-none transition placeholder:text-white/60 focus:border-gold/70 focus:bg-white/10 focus:ring-2 focus:ring-gold/20;
   }
   .label {
     @apply mb-1.5 block text-[11px] font-semibold uppercase tracking-wider text-white/55;

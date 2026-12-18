@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Menu, User, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -59,6 +59,7 @@ export default function Header() {
             <Link
               key={l.href}
               href={localePath(locale, l.href)}
+              aria-current={current === l.href ? "page" : undefined}
               className={cn(
                 "rounded-xl px-4 py-2 text-sm font-medium transition",
                 current === l.href
@@ -105,7 +106,7 @@ export default function Header() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -120,6 +121,7 @@ export default function Header() {
                 <Link
                   key={l.href}
                   href={localePath(locale, l.href)}
+                  aria-current={current === l.href ? "page" : undefined}
                   className={cn(
                     "rounded-xl px-4 py-3 text-base font-medium transition",
                     current === l.href
@@ -144,7 +146,7 @@ export default function Header() {
                 {dict.nav.book}
               </Link>
             </nav>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </header>
